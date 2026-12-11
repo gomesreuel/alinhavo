@@ -67,7 +67,7 @@ button{cursor:pointer}
 @media(max-height:500px) and (min-width:721px){#fig{max-height:80vh}.top p{display:none}.top{padding-top:10px}}
 #fig [data-g]{cursor:pointer}
 #fig [data-g]:hover{filter:brightness(1.06)}
-.panel{background:var(--card);border-radius:14px;padding:0 0 16px;overflow:hidden}
+.panel{background:var(--card);border-radius:14px;padding:0 0 16px;overflow:clip}
 .tabs{display:flex;overflow-x:auto;background:var(--soft);border-bottom:1px solid var(--line)}
 .tabs button{flex:1 0 auto;min-height:48px;padding:8px 12px;border:0;background:none;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -179,6 +179,23 @@ textarea{min-height:66px;resize:vertical}
 .ep svg{width:100%;height:120px;display:block;background:#fbfbfe;border-radius:6px;margin-bottom:4px}
 .eg{font:700 13px/1.2 Figtree,sans-serif;color:var(--muted);margin:14px 0 6px}
 .eg:first-child{margin-top:0}
+.egrp{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px 12px;padding:10px 18px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.egrp::-webkit-scrollbar{display:none}
+.egrp button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px 4px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;line-height:1.15;text-align:left;color:var(--ink)}
+.egrp button.all{padding-left:12px}
+.egrp svg{width:30px;height:44px;flex:none;background:#fbfbfe;border-radius:9px}
+.egrp small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.egrp button[aria-pressed=true]{background:var(--anil);border-color:var(--anil);color:#fff}
+.egrp button[aria-pressed=true] small{color:#d9ddff}
+.eps.one .epg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.eps.one .ep svg{height:150px}
+.epnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.epnav button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.epnav button[hidden]{display:none}
+.toast{max-width:88vw;text-align:center;position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#151a3c;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(min-width:721px){.toast{bottom:24px}}
+@media(max-width:720px){.egrp{margin:0 -14px 12px;padding:8px 14px}.eps.one .epg{grid-template-columns:repeat(2,minmax(0,1fr))}.eps.one .ep svg{height:170px}}
 .ep b{font-size:15px}
 .ep span{font-size:13px;color:var(--muted)}
 .ep .sw{display:flex;gap:3px;margin-top:2px}
@@ -189,7 +206,9 @@ textarea{min-height:66px;resize:vertical}
     <div class="tab" id="tab-epoca">
       <h3>Silhuetas de época</h3>
       <p class="hint">Cada época veste o croqui com sua silhueta característica. Depois ajuste peça por peça.</p>
+      <div class="egrp" id="egrp" role="toolbar" aria-label="Escolher grupo de épocas"></div>
       <div class="eps" id="eps"></div>
+      <div class="epnav"><button type="button" id="epPrev">← Grupo anterior</button><button type="button" id="epNext">Próximo grupo →</button></div>
       <div class="epnote" id="epnote"></div>
     </div>
 
@@ -361,6 +380,7 @@ footer b{color:#fff}
 <footer>
  <div class="wrap"><b>Alinhavo</b> — protótipo de app de criação de figurino. Concepção: Reuel Gomes; desenvolvido com Claude (Anthropic). Contato: reuel.aulas@gmail.com</div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -701,12 +721,24 @@ function drawPecas(){
 }
 function epState(e){const S={croqui:{...st.croqui,corpo:e.cp||st.croqui.corpo,grade:false,centro:false,modo:'final'},pecas:{sobre:[],...JSON.parse(JSON.stringify(e.pec))},cores:{}};for(const[k,v]of Object.entries(e.cor))S.cores[k]={c:v[0],t:v[1]};return S}
 const thumb=(e,px)=>`<svg viewBox="0 -10 460 710" aria-hidden="true">${figure({guides:false,px},epState(e))}</svg>`;
+const GSH={'Antiguidade a 1700':['Até 1700','Grécia ao barroco'],'1701 a 1800':['1701–1800','Século XVIII'],'1801 a 1900':['1801–1900','Século XIX'],'1901 a 1925':['1901–1925','Belle Époque e anos 20'],'Brasil popular':['Brasil popular','Roça e sertão'],'Povos originários (registros históricos)':['Povos originários','Registros históricos'],'Povos africanos e afro-brasileiros':['Africanos e afro-brasileiros','Bahia, iorubás, axântis']};
+let epG='todas';try{epG=localStorage.getItem('alinhavo.grupo')||'todas'}catch(e){}
+if(epG!=='todas'&&!GRP.includes(epG))epG='todas';
 function drawEps(){
-  $('#eps').innerHTML=GRP.map(gn=>`<h4 class="eg">${gn}</h4><div class="epg">${EPS.filter(e=>e.g===gn).map(e=>`<button type="button" class="ep" data-ep="${e.id}" aria-pressed="${st.ep===e.id}">${thumb(e,'e-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('')}</div>`).join('');
+  const n=g=>EPS.filter(e=>e.g===g).length;
+  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}">Todas<small>${EPS.length} épocas</small></button>`+GRP.map(g=>{const f=EPS.find(e=>e.g===g);return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}">${thumb(f,'g-'+f.id+'-')}<span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
+  const show=epG==='todas'?GRP:[epG];
+  $('#eps').classList.toggle('one',epG!=='todas');
+  $('#eps').innerHTML=show.map(gn=>`<h4 class="eg">${gn}</h4><div class="epg">${EPS.filter(e=>e.g===gn).map(e=>`<button type="button" class="ep" data-ep="${e.id}" aria-pressed="${st.ep===e.id}">${thumb(e,'e-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('')}</div>`).join('');
+  const gi=GRP.indexOf(epG);
+  $('#epPrev').hidden=gi<=0;$('#epNext').hidden=gi>=GRP.length-1;
+  $('#epPrev').textContent='← '+(gi>0?GSH[GRP[gi-1]][0]:'');$('#epNext').textContent=(gi<0?GSH[GRP[0]][0]:gi<GRP.length-1?GSH[GRP[gi+1]][0]:'')+' →';
+  const sel=$('#egrp [aria-pressed=true]'),bar=$('#egrp');if(sel&&bar.clientWidth)bar.scrollLeft=sel.offsetLeft-(bar.clientWidth-sel.offsetWidth)/2;
   const e=EPS.find(x=>x.id===st.ep);
   $('#epnote').innerHTML=e?`<b>${esc(e.n)} (${esc(e.p)})</b><br>${esc(e.nota)}${e.f.length?`<br><span style="color:var(--muted)">Para aprofundar: ${e.f.map(k=>esc(SRC[k])).join('; ')}.</span>`:''}`:'Figurino livre: escolha as peças à mão.';
   $('#tl').innerHTML=EPS.map(e=>`<button type="button" data-ep="${e.id}">${thumb(e,'t-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('');
 }
+function setGrp(g){epG=g;try{localStorage.setItem('alinhavo.grupo',g)}catch(e){}drawEps();const t=$('#egrp');if(phone()||matchMedia('(max-width:999px)').matches){const top=t.getBoundingClientRect().top;if(top<0||top>innerHeight*.5)t.scrollIntoView({behavior:'smooth',block:'start'})}}
 function drawCroqui(){
   const c=st.croqui;
   document.querySelectorAll('#segN button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===+c.n));
@@ -729,7 +761,12 @@ $('#ficha').addEventListener('focusin',e=>{if(e.target.dataset.k)push()});
 $('#ficha').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st.ficha[k]=e.target.value;drawFig()});
 
 /* épocas */
-const pickEp=id=>{push();applyEp(st,id);drawEps();drawCroqui();drawPecas();drawFig()};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+const pickEp=id=>{push();applyEp(st,id);drawEps();drawCroqui();drawPecas();drawFig();const e=EPS.find(x=>x.id===id);if(phone()){document.querySelector('.paper').scrollIntoView({behavior:'smooth',block:'start'});toast(e.n+' no croqui')}};
+$('#egrp').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b)setGrp(b.dataset.grp)});
+$('#egrp').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...$('#egrp').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const j=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[j].click();$('#egrp').querySelectorAll('button')[j].focus()});
+$('#epPrev').addEventListener('click',()=>{const i=GRP.indexOf(epG);if(i>0)setGrp(GRP[i-1])});
+$('#epNext').addEventListener('click',()=>{const i=GRP.indexOf(epG);setGrp(GRP[Math.min(GRP.length-1,i+1)])});
 $('#eps').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(b)pickEp(b.dataset.ep)});
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(!b)return;pickEp(b.dataset.ep);tab('epoca');document.querySelector('.ws').scrollIntoView({behavior:'smooth'})});
 $('#modo').addEventListener('change',e=>{push();st.croqui.modo=e.target.value;drawFig()});
