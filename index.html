@@ -63,6 +63,17 @@ button{cursor:pointer}
 .btn.pri{background:var(--pin);border-color:var(--pin);color:#fff}
 .btn.giz{background:var(--giz);border-color:var(--giz);color:#151a3c}
 #fig{width:100%;height:auto;display:block;max-height:78vh}
+#v3c{display:block;margin:0 auto;touch-action:pan-y;cursor:grab;border-radius:10px;background:radial-gradient(ellipse at 50% 92%,#26318a14,transparent 60%)}
+#v3c:active{cursor:grabbing}
+.v3m{min-height:0;margin:0;text-align:center;font-size:14px;color:#585e82}
+.v3b{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px}
+.v3b button{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid #d4d7ea;background:#fff;color:#151a3c;font-weight:600}
+.v3b button[aria-pressed=true]{background:#26318a;color:#fff;border-color:#26318a}
+.v3r{display:flex;align-items:center;gap:8px;font-size:14px;color:#151a3c;font-weight:600;flex:1 1 220px;max-width:340px}
+.v3r input{flex:1;accent-color:#e5466b;height:44px}
+.v3r output{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.v3h{margin:4px 0 0;text-align:center;font-size:13px;color:#585e82}
+#b360[aria-pressed=true]{background:#26318a;border-color:#26318a;color:#fff}
 @media(min-width:721px) and (min-height:501px){#fig{max-height:calc(100vh - 150px)}}
 @media(max-height:500px) and (min-width:721px){#fig{max-height:80vh}.top p{display:none}.top{padding-top:10px}}
 #fig [data-g]{cursor:pointer}
@@ -127,11 +138,21 @@ textarea{min-height:66px;resize:vertical}
       <div class="tb">
         <label class="sr" for="modo">Etapa do desenho</label>
         <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option></select>
+        <button class="btn giz" id="b360" type="button" aria-pressed="false">↻ Girar 360°</button>
         <button class="btn" id="undo" type="button">Desfazer</button>
         <button class="btn" id="novo" type="button">Croqui em branco</button>
       </div>
     </div>
     <svg id="fig" viewBox="0 0 460 700" role="img" aria-label="Croqui com o figurino em criação"></svg>
+    <div id="v3" hidden>
+      <canvas id="v3c" role="img" aria-label="Croqui em 360 graus. Arraste para os lados para girar."></canvas>
+      <p class="v3m" id="v3m" aria-live="polite"></p>
+      <div class="v3b">
+        <button type="button" data-a="0">Frente</button><button type="button" data-a="90">Lado</button><button type="button" data-a="180">Costas</button><button type="button" id="v3auto" aria-pressed="false">▶ Girar sozinho</button>
+        <label class="v3r">Ângulo <input type="range" id="v3r" min="0" max="359" value="0"><output id="v3o">0°</output></label>
+      </div>
+      <p class="v3h">Arraste o croqui para os lados. O volume é calculado a partir do desenho de frente de cada peça.</p>
+    </div>
   </div>
 
   <div class="panel">
@@ -684,14 +705,15 @@ function body(L,skin,o={}){
 function figure(o={},S=st){
   const c=S.croqui,L=geo(c),skin=SKINS[c.pele]||SKINS[0],mode=o.mode||c.modo||'final',px=o.px||'';
   const ids=activeIds(S).sort((a,b)=>GI[a].z-GI[b].z);
-  const vol=c.vol&&(mode==='final'||mode==='aguada');
+  const vol=!o.novol&&c.vol&&(mode==='final'||mode==='aguada');
   let defs=`<linearGradient id="${px}vol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>`;
   const g=id=>{const gm=GI[id],cc=col(id,S),r=gm.draw(L);let fill=cc.c;
     if(cc.t!=='liso'&&(mode==='final'||mode==='aguada')){defs+=patDef(px+'pt-'+id,cc.c,cc.t);fill=`url(#${px}pt-${id})`}
     const fr=gm.fr?` fill-rule="${gm.fr}"`:'';let s='';
     for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){s+=`<path d="${it.d}" ${gm.ns&&(mode==='final'||mode==='aguada')?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`}
-    if(r.d.length&&(mode==='final'||mode==='lapis'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':INK}" stroke-width=".9" opacity="${mode==='lapis'?'.85':'.6'}" pointer-events="none"/>`;
+    if(r.d.length&&!o.nodet&&(mode==='final'||mode==='lapis'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':INK}" stroke-width=".9" opacity="${mode==='lapis'?'.85':'.6'}" pointer-events="none"/>`;
     return`<g data-g="${id}"><title>${esc(gm.n)}</title>${s}</g>`};
+  if(o.only){const x=o.only==='body'?body(L,skin,{mode}):o.only==='arms'?body(L,skin,{arms:1,mode}):GI[o.only]?g(o.only):'';return`<defs>${defs}</defs>`+x}
   let out='';
   for(const id of ids)if(GI[id].z<5)out+=g(id);
   out+=body(L,skin,{mode});
@@ -709,7 +731,7 @@ function figure(o={},S=st){
 
 /* ---------- interface ---------- */
 const fig=$('#fig');
-function drawFig(){fig.innerHTML=figure();const p=st.ficha.pers||'Personagem',e=st.ficha.esp||'';$('#cap').innerHTML=`${esc(p)}<small>${esc(e)}</small>`;save()}
+function drawFig(){fig.innerHTML=figure();if(window.v3Refresh)window.v3Refresh();const p=st.ficha.pers||'Personagem',e=st.ficha.esp||'';$('#cap').innerHTML=`${esc(p)}<small>${esc(e)}</small>`;save()}
 function selOpts(cat,cur){return`<option value="">Nenhuma</option>`+G.filter(g=>g.cat===cat).map(g=>`<option value="${g.id}"${g.id===cur?' selected':''}>${esc(g.n)}</option>`).join('')}
 function tecSel(id){const t=col(id).t;return`<select data-t="${id}" aria-label="Tecido">${TEC.map(([v,n])=>`<option value="${v}"${v===t?' selected':''}>${n}</option>`).join('')}</select>`}
 function drawPecas(){
@@ -867,6 +889,55 @@ $('#lib').innerHTML=LIB.map(([t,a,d,u,href])=>{const inner=`<em>${u}</em><b>${t}
 $('#glo').innerHTML=[...G].sort((a,b)=>a.n.localeCompare(b.n,'pt')).map(g=>`<div><b>${esc(g.n)}</b><span>${esc(g.info)}</span></div>`).join('');
 
 drawGal();all();
+
+/* ---------- croqui em 360° ---------- */
+{
+const K3={inteiro:.75,corpo:.72,saia:.95,pernas:.95,meias:1,mangas:1.05,gola:.95,sobre:.8,pintura:1.02,colar:1,cabelo:1.05,cabeca:1,pes:1.7,acessorio:1};
+const OV={panier:{k:.45},anquinha:{k:1.15},agbada:{k:.6},diadema:{k:.12},araroye:{k:.1,w:'back'},manto:{k:.75,w:'back'},avental:{w:'front',k:.9},pintpeito:{w:'front',k:.68},yaci:{w:'front'},boure:{w:'front'},contas:{w:'front'},ouro:{w:'front'},uluri:{w:'front',k:1},bicorne:{k:.3},leque:{k:.15},pantoga:{k:.75},capa:{k:.85}};
+const box=$('#v3'),cv=$('#v3c'),m3=$('#v3m'),btn=$('#b360'),rg=$('#v3r'),ro=$('#v3o'),au=$('#v3auto');
+let on=false,ok3=false,ren,scene,cam,grp=null,ang=0,auto=false,raf=0,busy=false,pend=false,drag=null,tmr=0;
+const loadThree=()=>new Promise((res,rej)=>{if(window.THREE)return res();const sc=document.createElement('script');sc.src='vendor/three.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+const layerSvg=(only,nodet)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 700" width="460" height="700">${figure({guides:false,mode:'final',px:'v3'+(nodet?'b':'f')+only+'-',only,novol:1,nodet})}</svg>`;
+const toCanvas=svg=>new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=460;c.height=700;c.getContext('2d').drawImage(im,0,0,460,700);res(c)};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+function spans(c){const d=c.getContext('2d').getImageData(0,0,460,700).data,rows=[];for(let y=0;y<700;y+=3){const r=[];let st0=-1;for(let x=0;x<460;x++){const a=d[(y*460+x)*4+3]>60;if(a&&st0<0)st0=x;if(st0>=0&&(!a||x===459)){const e=a?x:x-1;if(e-st0>=1)r.push([st0,e]);st0=-1}}rows.push({y,r})}return rows}
+const ovl=(l,q)=>l.x0<=q[1]&&q[0]<=l.x1;
+function tubes(rows){const done=[];let act=[];for(const{y,r}of rows){const next=[],used=new Set();for(const sp of r){const ring={y,x0:sp[0],x1:sp[1]};const ov=act.filter(t=>ovl(t[t.length-1],sp));if(ov.length===1&&!used.has(ov[0])&&r.filter(q=>ovl(ov[0][ov[0].length-1],q)).length===1){ov[0].push(ring);used.add(ov[0]);next.push(ov[0])}else{const t=[];if(ov.length)t.push({...ov[0][ov[0].length-1]});else t.cap0=1;t.push(ring);next.push(t)}}for(const t of act)if(!next.includes(t)){t.cap1=!r.some(q=>ovl(t[t.length-1],q));done.push(t)}act=next}for(const t of act){t.cap1=1;done.push(t)}return done}
+function tubeGeo(t,kf,w,inf){const N=w==='full'?28:16,pos=[],uv=[],idx=[],R=[];if(t.cap0){const f=t[0],c=(f.x0+f.x1)/2;R.push({y:f.y-1.5,x0:c,x1:c})}R.push(...t);if(t.cap1){const l=t[t.length-1],c=(l.x0+l.x1)/2;R.push({y:l.y+1.5,x0:c,x1:c})}
+  for(const g of R){const cx0=(g.x0+g.x1)/2,full=g.x1>g.x0,a=full?(g.x1-g.x0)/2+.6+inf:0,b=full?a*kf(g.y)+inf*.6:0;const ar=full?Math.max(0,(g.x1-g.x0)/2-3):0;for(let i=0;i<=N;i++){const ph=(w==='back'?Math.PI:0)+(w==='full'?2*Math.PI:Math.PI)*i/N,x=cx0+a*Math.cos(ph),z=b*Math.sin(ph);pos.push(x-CX,350-g.y,z);uv.push((cx0+ar*Math.cos(ph))/460,1-g.y/700)}}
+  const F=[],B=[];for(let j=0;j<R.length-1;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1,back=w==='back'||(w==='full'&&i>=N/2);(back?B:F).push(a,b,a+1,a+1,b,b+1)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(F.concat(B));geo.addGroup(0,F.length,0);geo.addGroup(F.length,B.length,1);geo.computeVertexNormals();return geo}
+function init(){ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(26,460/700,10,6000);cam.position.set(0,10,1620);cam.lookAt(0,0,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9aa0c0,.78));const d1=new THREE.DirectionalLight(0xffffff,.5);d1.position.set(350,420,900);scene.add(d1);const d2=new THREE.DirectionalLight(0xffffff,.28);d2.position.set(-500,250,-700);scene.add(d2);
+  const fl=new THREE.Mesh(new THREE.CircleGeometry(150,48),new THREE.MeshBasicMaterial({color:0x26318a,transparent:true,opacity:.1}));fl.rotation.x=-Math.PI/2;fl.position.y=-331;scene.add(fl);ok3=true}
+function size(){if(!ok3)return;const W=box.clientWidth||300,maxH=innerHeight*(matchMedia('(max-width:720px)').matches?.58:.74);let H=W*700/460;if(H>maxH)H=maxH;const w=H*460/700;cv.style.width=w+'px';cv.style.height=H+'px';ren.setSize(w,H,false);draw()}
+function draw(){if(!ok3)return;if(grp)grp.rotation.y=ang;ren.render(scene,cam);const deg=Math.round(((ang*180/Math.PI)%360+360)%360);rg.value=deg;ro.textContent=deg+'°'}
+async function build(){if(busy){pend=true;return}busy=true;if(!grp)m3.textContent='Montando o volume…';
+  const ids=activeIds().sort((a,b)=>GI[a].z-GI[b].z),order=[...ids.filter(i=>GI[i].z<5),'body',...ids.filter(i=>GI[i].z>=5&&GI[i].z<=22),'arms',...ids.filter(i=>GI[i].z>22)];
+  const L=geo(st.croqui),ng=new THREE.Group();let li=0;
+  for(const id of order){const c=await toCanvas(layerSvg(id)),cb=await toCanvas(layerSvg(id,1));if(!c||!cb){li++;continue}const gm=GI[id],o=OV[id]||{},w=o.w||'full';
+    const kf=id==='body'?(yy=>yy<L.y.neck?.95:yy<L.y.crotch?.62:1):id==='arms'?(()=>1):(()=>o.k??K3[gm.cat]??1);
+    const tex=new THREE.CanvasTexture(c),texb=new THREE.CanvasTexture(cb);tex.anisotropy=texb.anisotropy=4;const mat=[new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}),new THREE.MeshLambertMaterial({map:texb,side:THREE.DoubleSide})];
+    const inf=id==='body'||id==='arms'?0:1.2+li*.35;
+    for(const t of tubes(spans(c)))if(t.length>1||t.cap0)ng.add(new THREE.Mesh(tubeGeo(t,kf,w,inf),mat));li++}
+  if(grp){scene.remove(grp);grp.traverse(m=>{if(m.geometry)m.geometry.dispose();if(Array.isArray(m.material))m.material.forEach(x=>{if(x.map)x.map.dispose()})})}
+  grp=ng;scene.add(grp);busy=false;m3.textContent='';draw();if(pend){pend=false;build()}}
+function loop(){if(!auto)return;ang+=.012;draw();raf=requestAnimationFrame(loop)}
+function setAuto(v){auto=v;au.setAttribute('aria-pressed',v);au.textContent=v?'❚❚ Parar':'▶ Girar sozinho';cancelAnimationFrame(raf);if(v)raf=requestAnimationFrame(loop)}
+async function toggle(){on=!on;btn.setAttribute('aria-pressed',on);btn.textContent=on?'✎ Voltar ao desenho':'↻ Girar 360°';box.hidden=!on;fig.style.display=on?'none':'';$('#modo').disabled=on;
+  if(!on){setAuto(false);return}
+  if(!ok3){m3.textContent='Carregando o 3D…';try{await loadThree();init()}catch(e){m3.textContent='Não foi possível abrir o 3D neste aparelho (é preciso internet na primeira vez e suporte a WebGL).';return}}
+  size();build()}
+btn.addEventListener('click',toggle);
+window.v3Refresh=()=>{if(!on||!ok3)return;clearTimeout(tmr);tmr=setTimeout(build,220)};
+addEventListener('resize',()=>{if(on)size()});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};cv.setPointerCapture(e.pointerId);setAuto(false)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ang=drag.a+(e.clientX-drag.x)*.012;draw()});
+const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ang+=(e.key==='ArrowRight'?1:-1)*Math.PI/12;draw();e.preventDefault()}});cv.tabIndex=0;
+$('.v3b').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;setAuto(false);ang=+b.dataset.a*Math.PI/180;draw()});
+au.addEventListener('click',()=>setAuto(!auto));
+rg.addEventListener('input',()=>{setAuto(false);ang=+rg.value*Math.PI/180;draw()});
+}
 
 /* instalação (PWA), como no Autônomos e no Traço */
 {

@@ -23,6 +23,7 @@ No celular, as abas ficam numa barra fixa embaixo da tela. No tablet, o croqui f
 - **28 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*; referências populares brasileiras; registros históricos de povos originários (Tupinambá segundo Léry, Alto Xingu segundo von den Steinen); e trajes africanos e afro-brasileiros (crioula baiana e malês segundo Querino, iorubás segundo Samuel Johnson, corte axânti segundo Bowdich).
 - **Mais de 80 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, pintura corporal e colares, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo, tiras tecidas em tear estreito e grafismo).
 - **Etapas do desenho:** silhueta, lápis, aguada e acabado, seguindo o método de Constantin Guys descrito por Baudelaire.
+- **Croqui em 360°:** o botão Girar 360° transforma o desenho num volume que gira (frente, lado, costas, ângulo livre ou giro automático). O volume é calculado a partir do desenho de frente de cada peça, como um manequim de costura.
 - **Prancha de figurino:** croqui, ficha e materiais numa imagem para a costura e a direção. Os figurinos podem ser guardados no navegador.
 
 ## Base bibliográfica
@@ -46,5 +47,6 @@ SILVA, Reuel Gomes da. **Alinhavo**: criação de figurino sobre o croqui. Vers�
 
 - Código: [MIT](LICENSE)
 - Textos e materiais didáticos: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR)
+- A visualização 3D usa a biblioteca [three.js](https://threejs.org) (r128, licença MIT), incluída em `vendor/`.
 
 O exemplo de personagem que abre o app é uma amostra para o protótipo.
