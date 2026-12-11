@@ -1,0 +1,19 @@
+{
+  "name": "Alinhavo — criação de figurino",
+  "short_name": "Alinhavo",
+  "description": "Crie figurinos sobre o croqui: da ficha da personagem à prancha final, com épocas tiradas da literatura de figurino em domínio público.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#26318A",
+  "categories": ["education", "design"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

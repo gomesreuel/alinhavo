@@ -1,0 +1,48 @@
+# Alinhavo
+
+**Criação de figurino sobre o croqui.**
+
+Alinhavo é um aplicativo web gratuito para criar figurinos de teatro: da ficha da personagem à prancha final, sobre um croqui ajustável ao corpo de quem vai vestir, com épocas tiradas da literatura de figurino e moda em domínio público.
+
+Acesse: https://gomesreuel.github.io/alinhavo/
+
+## Instalar no celular ou tablet
+
+O Alinhavo funciona como app (PWA): abre em tela cheia, tem ícone próprio e funciona sem internet.
+
+- **Android (Chrome):** abra o site e toque em **Instalar o app** no topo, ou no menu ⋮ → **Instalar app**.
+- **iPhone e iPad (Safari):** abra o site, toque em **Compartilhar** → **Adicionar à Tela de Início**.
+- Se o link foi aberto dentro do WhatsApp ou do Instagram, abra-o primeiro no navegador (Chrome ou Safari): navegadores internos não instalam apps.
+
+No celular, as abas ficam numa barra fixa embaixo da tela. No tablet, o croqui fica fixo ao lado do painel enquanto você trabalha.
+
+## O que o app faz
+
+- **Ficha da personagem:** espetáculo, cena, época, condição social, necessidades de cena, o que o figurino deve contar e a maneira de usar a roupa.
+- **Croqui ajustável:** 8, 9 ou 10 cabeças; corpo feminino, masculino ou neutro; largura do corpo; tom do manequim; grade de cabeças e linha de equilíbrio.
+- **21 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*, mais referências populares brasileiras.
+- **Mais de 60 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo).
+- **Etapas do desenho:** silhueta, lápis, aguada e acabado, seguindo o método de Constantin Guys descrito por Baudelaire.
+- **Prancha de figurino:** croqui, ficha e materiais numa imagem para a costura e a direção. Os figurinos podem ser guardados no navegador.
+
+## Base bibliográfica
+
+Edições em português mediadas por Reuel Gomes da Silva: *Três Séculos de Modas* (João Affonso, 1923), *O pintor da vida moderna* (Charles Baudelaire, 1863), *Do dandismo e de George Brummell* (Barbey d’Aurevilly, 1845), *Vida vertiginosa* (João do Rio, 1911) e *O século de Luís XIV* (Voltaire, 1751).
+
+Outras obras em domínio público: Racinet, *Le Costume historique*; Planché, *A Cyclopaedia of Costume*; Talbot Hughes, *Dress Design*; Hartman, *Instructive Costume Design*; Edith Young, *Student’s Manual of Fashion Drawing*; e outras listadas no app.
+
+## Autoria
+
+Idealização e direção pedagógica: **Reuel Gomes da Silva** (reuel.aulas@gmail.com).
+Desenvolvido com mediação do Claude (Anthropic).
+
+## Como citar
+
+SILVA, Reuel Gomes da. **Alinhavo**: criação de figurino sobre o croqui. Versão 1.0.0. 2026. Software. Disponível em: https://gomesreuel.github.io/alinhavo/.
+
+## Licença
+
+- Código: [MIT](LICENSE)
+- Textos e materiais didáticos: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR)
+
+O exemplo de personagem que abre o app é uma amostra para o protótipo.

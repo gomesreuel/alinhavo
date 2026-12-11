@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar este aplicativo, cite-o assim."
+title: "Alinhavo: criação de figurino sobre o croqui"
+type: software
+authors:
+  - family-names: "Silva"
+    given-names: "Reuel Gomes da"
+    email: "reuel.aulas@gmail.com"
+license: MIT
+url: "https://gomesreuel.github.io/alinhavo/"
+repository-code: "https://github.com/gomesreuel/alinhavo"
+version: "1.0.0"
+date-released: "2026-12-11"
+keywords:
+  - figurino
+  - croqui
+  - história do vestuário
+  - ensino de arte
