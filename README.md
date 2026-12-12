@@ -8,6 +8,8 @@ Alinhavo é um aplicativo web gratuito para criar figurinos de teatro: da ficha 
 
 Acesse: https://gomesreuel.github.io/alinhavo/
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109098.svg)](https://doi.org/10.5281/zenodo.25109098)
+
 ## Instalar no celular ou tablet
 
 O Alinhavo funciona como app (PWA): abre em tela cheia, tem ícone próprio e funciona sem internet.
@@ -49,7 +51,7 @@ Desenvolvido com mediação do Claude (Anthropic).
 
 ## Como citar
 
-SILVA, Reuel Gomes da. **Alinhavo**: criação de figurino sobre o croqui. Versão 1.0.0. 2026. Software. Disponível em: https://gomesreuel.github.io/alinhavo/.
+SILVA, Reuel Gomes da. **Alinhavo**: criação de figurino sobre o croqui. Versão 1.0.0. [S. l.]: Zenodo, 2026. Software. DOI: https://doi.org/10.5281/zenodo.25109098.
 
 ## Licença
 
