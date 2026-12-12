@@ -49,10 +49,9 @@ button{cursor:pointer}
 .modal .warn{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
 .ws{background:var(--anil2);padding:18px 0 34px}
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
-.paper{position:sticky;top:10px}
 @media(min-width:721px) and (max-width:999px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.top p{font-size:15px}}
 @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.paper{position:static}}
-.paper{background:#fbfbfe;color:#151a3c;border-radius:14px;padding:12px;position:relative;background-image:linear-gradient(#e9ebf6 1px,transparent 1px),linear-gradient(90deg,#e9ebf6 1px,transparent 1px);background-size:22px 22px}
+.paper{background:#fbfbfe;color:#151a3c;border-radius:14px;padding:12px;background-image:linear-gradient(#e9ebf6 1px,transparent 1px),linear-gradient(90deg,#e9ebf6 1px,transparent 1px);background-size:22px 22px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
 .bar .cap{font-weight:700;font-size:15px}
 .bar .cap small{display:block;font-weight:400;color:#585e82;font-size:13px}
@@ -75,7 +74,8 @@ button{cursor:pointer}
 .v3r output{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .v3h{margin:4px 0 0;text-align:center;font-size:13px;color:#585e82}
 #b360[aria-pressed=true]{background:#26318a;border-color:#26318a;color:#fff}
-@media(min-width:721px) and (min-height:501px){#fig{max-height:calc(100vh - 150px)}}
+@media(min-width:721px){.paper{position:sticky;top:12px}.tabs{position:sticky;top:0;z-index:6}.tab .egrp{top:var(--th,49px)}}
+@media(min-width:721px) and (min-height:501px){#fig{max-height:calc(100dvh - 132px)}}
 @media(max-height:500px) and (min-width:721px){#fig{max-height:80vh}.top p{display:none}.top{padding-top:10px}}
 #fig [data-g]{cursor:pointer}
 #fig [data-g]:hover{filter:brightness(1.06)}
@@ -116,6 +116,87 @@ textarea{min-height:66px;resize:vertical}
 .qs b{display:block;margin-bottom:4px}
 .qs ol{margin:0;padding-left:20px}
 </style>
+
+<style>
+/* ---- UX 1.1: barra de ferramentas ---- */
+.tb .ic{display:inline-flex;align-items:center;gap:6px}
+#undo span,#redo span{display:none}#undo,#redo{width:44px;padding:0;justify-content:center}
+@media(min-width:1000px){.tabs button>svg{display:none}.tabs button{padding:8px 10px}}
+#inst .xm{display:none}@media(max-width:720px){#inst .xs{display:none}#inst .xm{display:inline}.tb select.msel{min-width:120px}#b360{padding:0 10px}.tb{gap:5px}}
+.tb .ic svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:disabled{opacity:.4;cursor:default}
+.tabs .sh{display:none}
+@media(max-width:999px){
+ .tb{flex-wrap:nowrap;width:100%}
+ .tb .ic span,#b360 span{display:none}
+ .tb .ic{width:44px;padding:0;justify-content:center}
+ .tb .msel{flex:1 1 auto;max-width:150px;min-width:108px;padding-left:10px;padding-right:24px}
+ #b360{flex:none;white-space:nowrap;padding:0 10px}
+ .tb select.msel{min-width:118px}
+ .tabs .lg{display:none}.tabs .sh{display:inline}
+}
+@media(max-width:720px){.tb .ic{width:42px;min-height:42px}}
+/* ---- toast com ação ---- */
+.toast{display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100vw - 24px)}
+.toast button{white-space:nowrap}
+.toast.on{pointer-events:auto}
+.toast button{background:none;border:0;color:var(--giz);font-weight:700;min-height:36px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.toast button[hidden]{display:none}
+@media(max-width:720px){body .toast{top:calc(10px + env(safe-area-inset-top));bottom:auto}}
+/* ---- espelho do croqui no celular ---- */
+#mini{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:78px;padding:4px 4px 2px;border-radius:14px;border:2px solid var(--giz);background:#fbfbfe;box-shadow:0 6px 18px #0004;display:grid;justify-items:center;gap:0;color:#26318a;transition:transform .2s,opacity .2s}
+#mini svg{width:68px;height:104px;display:block}
+#mini span{font:700 11px/1.4 Figtree,sans-serif}
+#mini[hidden]{display:none}
+#mini.pulse{animation:pu .5s}
+@keyframes pu{50%{transform:scale(1.08)}}
+@media(min-width:721px){#mini{display:none!important}}
+/* ---- passos ---- */
+.stepnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.stepnav button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.stepnav .nx{margin-left:auto;background:var(--anil);border-color:var(--anil);color:#fff}
+.tabs button .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink);font-size:11px;font-weight:700}
+.tabs button[aria-selected=true] .n{background:var(--pin);color:#fff}
+@media(max-width:999px){.tabs button .n{display:none}}
+/* ---- peças: escolha visual ---- */
+.pkh{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pkh button{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.pcat{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.pcat.flash{animation:fl 1.2s}
+.cs{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto 20px;gap:10px;align-items:center;padding:6px 10px 6px 6px;min-height:60px;border:0;background:none;text-align:left;border-radius:12px}
+.cs .th{width:44px;height:52px;border-radius:8px;background:#fbfbfe;border:1px solid #e3e5f2;display:block}
+.cs .th.vz{border-style:dashed}
+.cs b{display:block;font-size:15px}
+.cs small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs .dt{display:flex;gap:3px}
+.cs .dt i{width:16px;height:16px;border-radius:50%;border:1px solid #0003}
+.cs .cv{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;transition:transform .2s}
+.cs[aria-expanded=true] .cv{transform:rotate(180deg)}
+.pbody{padding:0 10px 12px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.pi{flex:0 0 88px;scroll-snap-align:start;display:grid;gap:4px;justify-items:center;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:12.5px;line-height:1.2;font-weight:600;text-align:center;color:var(--ink)}
+.pi svg{width:72px;height:92px;background:#fbfbfe;border-radius:7px;display:block}
+.pi .none{width:72px;height:92px;border-radius:7px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:22px}
+.pi[aria-pressed=true]{border-color:var(--pin);box-shadow:0 0 0 2px var(--pin) inset}
+.opt{margin-top:6px;padding:10px;border-radius:10px;background:var(--soft)}
+.opt > b{display:block;font-size:14px;margin-bottom:6px}
+.sws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sw0{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003;padding:0}
+.sw0[aria-pressed=true]{box-shadow:0 0 0 3px var(--pin)}
+.swc{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #0003;background:conic-gradient(#e5466b,#f4d23c,#2e7d4f,#26318a,#5b3f8c,#e5466b);display:inline-block}
+.swc input{position:absolute;inset:-6px;width:46px;height:46px;opacity:0;cursor:pointer}
+.swc.on{box-shadow:0 0 0 3px var(--pin)}
+.tcs{display:flex;flex-wrap:wrap;gap:6px}
+.tc{display:grid;justify-items:center;gap:2px;width:62px;padding:3px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:11px;line-height:1.15;color:var(--ink)}
+.tc svg{width:36px;height:36px;border-radius:6px;display:block;background:#fff;border:1px solid #0001}
+.tc[aria-pressed=true]{border-color:var(--pin);box-shadow:0 0 0 2px var(--pin) inset}
+@media(hover:hover){.pi:hover,.tc:hover{border-color:var(--anil)}}
+/* ---- prancha ---- */
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dl a{text-decoration:none;display:inline-flex;align-items:center}
+/* ---- cabeçalho no celular ---- */
+@media(max-width:720px){.top .wrap{flex-wrap:nowrap}#inst{font-size:14px;padding:0 12px;white-space:nowrap}}
+</style>
 <header class="top">
   <div class="wrap">
     <div>
@@ -139,9 +220,10 @@ textarea{min-height:66px;resize:vertical}
       <div class="tb">
         <label class="sr" for="modo">Etapa do desenho</label>
         <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option></select>
-        <button class="btn giz" id="b360" type="button" aria-pressed="false">↻ Girar 360°</button>
-        <button class="btn" id="undo" type="button">Desfazer</button>
-        <button class="btn" id="novo" type="button">Croqui em branco</button>
+        <button class="btn ic" id="undo" type="button" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Desfazer</span></button>
+        <button class="btn ic" id="redo" type="button" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Refazer</span></button>
+        <button class="btn giz" id="b360" type="button" aria-pressed="false" title="Ver o croqui em volta">↻ <span>Girar </span>360°</button>
+        <button class="btn ic" id="novo" type="button" title="Tirar todas as peças do croqui" aria-label="Croqui em branco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Limpar</span></button>
       </div>
     </div>
     <svg id="fig" viewBox="0 0 460 700" role="img" aria-label="Croqui com o figurino em criação"></svg>
@@ -158,7 +240,7 @@ textarea{min-height:66px;resize:vertical}
 
   <div class="panel">
     <div class="tabs" role="tablist">
-      <button role="tab" data-tab="ficha" aria-selected="true" aria-label="Personagem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>Personagem</span></button>
+      <button role="tab" data-tab="ficha" aria-selected="true" aria-label="Personagem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span class="lg">Personagem</span><span class="sh">Ficha</span></button>
       <button role="tab" data-tab="epoca" aria-selected="false" aria-label="Época"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/></svg><span>Época</span></button>
       <button role="tab" data-tab="croqui" aria-selected="false" aria-label="Croqui"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M12 6v8M8 9l4-1 4 1M9 21l3-7 3 7"/><path d="M3 3v18" stroke-dasharray="2 2"/></svg><span>Croqui</span></button>
       <button role="tab" data-tab="pecas" aria-selected="false" aria-label="Peças e tecidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 19 5"/><circle cx="20.5" cy="3.5" r="1.5"/><path d="M5 12c3 0 3 3 6 3s3-3 6-3" stroke-dasharray="2.5 2.5"/></svg><span>Peças</span></button>
@@ -284,7 +366,8 @@ input[type=range]{width:min(100%,320px);accent-color:var(--pin);height:44px}
 </style>
     <div class="tab" id="tab-pecas">
       <h3>Peças e tecidos</h3>
-      <p class="hint">Escolha uma peça por categoria; sobreposições podem se acumular. Toque numa peça no croqui para achá-la aqui.</p>
+      <p class="hint">Abra uma categoria, escolha a peça pelo desenho e depois a cor e o tecido. Sobreposições se acumulam. Toque numa peça no croqui para achá-la aqui.</p>
+      <div class="pkh"><button type="button" id="pAbre">Abrir as vestidas</button><button type="button" id="pFecha">Fechar todas</button></div>
       <div id="pecas"></div>
     </div>
 
@@ -402,7 +485,8 @@ footer b{color:#fff}
 <footer>
  <div class="wrap"><img src="marca/alinhavo-logotipo-negativo.svg" alt="Alinhavo" height="40" style="display:block;height:40px;width:auto;margin-bottom:8px"><a href="marca/" style="color:#fff;font-weight:700">Identidade visual da marca</a> · <b>Alinhavo</b> — protótipo de app de criação de figurino. Concepção: Reuel Gomes; desenvolvido com Claude (Anthropic). Contato: reuel.aulas@gmail.com · DOI: <a href="https://doi.org/10.5281/zenodo.25109098" style="color:#fff">10.5281/zenodo.25109098</a></div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" hidden></button></div>
+<button type="button" id="mini" aria-label="Voltar ao croqui" hidden><svg viewBox="0 -10 460 710" aria-hidden="true"></svg><span>Croqui</span></button>
 
 <script>
 {
@@ -656,8 +740,9 @@ let st;
 try{st=JSON.parse(localStorage.getItem('alinhavo.atual')||'null')}catch(e){st=null}
 if(!st||!st.croqui){st=JSON.parse(JSON.stringify(DEF));applyEp(st,'roca')}
 st.pecas.sobre=st.pecas.sobre||[];
-const hist=[];
-function push(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()}
+const hist=[],fut=[];
+function push(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift();fut.length=0;updUR()}
+function updUR(){const u=document.getElementById('undo'),r=document.getElementById('redo');if(u)u.disabled=!hist.length;if(r)r.disabled=!fut.length}
 function save(){try{localStorage.setItem('alinhavo.atual',JSON.stringify(st))}catch(e){}}
 const col=(id,S=st)=>S.cores[id]||(S.cores[id]={c:GI[id].c,t:GI[id].t});
 
@@ -731,16 +816,40 @@ function figure(o={},S=st){
 }
 
 /* ---------- interface ---------- */
-const fig=$('#fig');
-function drawFig(){fig.innerHTML=figure();if(window.v3Refresh)window.v3Refresh();const p=st.ficha.pers||'Personagem',e=st.ficha.esp||'';$('#cap').innerHTML=`${esc(p)}<small>${esc(e)}</small>`;save()}
+const fig=$('#fig'),mini=$('#mini');let paperVis=true;
+function drawMini(){if(paperVis||!mini||!phone())return;mini.querySelector('svg').innerHTML=figure({guides:false,px:'mn-',novol:1})}
+function miniPulse(){if(mini.hidden)return;mini.classList.remove('pulse');void mini.offsetWidth;mini.classList.add('pulse')}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const x of es){paperVis=x.isIntersecting;mini.hidden=paperVis||!phone();if(!paperVis)drawMini()}},{threshold:.12}).observe(document.querySelector('.paper'));
+mini.addEventListener('click',()=>toPaper());
+function drawFig(){fig.innerHTML=figure();drawMini();if(window.v3Refresh)window.v3Refresh();const p=st.ficha.pers||'Personagem',e=st.ficha.esp||'';$('#cap').innerHTML=`${esc(p)}<small>${esc(e)}</small>`;save()}
 function selOpts(cat,cur){return`<option value="">Nenhuma</option>`+G.filter(g=>g.cat===cat).map(g=>`<option value="${g.id}"${g.id===cur?' selected':''}>${esc(g.n)}</option>`).join('')}
 function tecSel(id){const t=col(id).t;return`<select data-t="${id}" aria-label="Tecido">${TEC.map(([v,n])=>`<option value="${v}"${v===t?' selected':''}>${n}</option>`).join('')}</select>`}
+const PAL=['#ffffff','#f7f5f0','#e9d8a6','#c9b18a','#8a5a2b','#3a2a1c','#1b1b1f','#8a8f99','#c23b3b','#e5466b','#d4a72c','#2e7d4f','#a9c7d8','#2f4f7a','#26318a','#5b3f8c'];
+const CROP={cabelo:[-.9,'sh',.25,140],cabeca:[-1.2,'neck',.25,170],gola:['chin',-.25,'bust',.45,170],colar:['chin',-.15,'waist',.1,170],corpo:['neck',-.3,'hip',.6,230],mangas:['neck',-.2,'hip',.8,250],saia:['waist',-.6,'floor',.12,330],pernas:['waist',-.4,'floor',.12,260],meias:['crotch',-.2,'floor',.12,220],pes:['knee',.2,'floor',.12,170]};
+function vbox(cat){const L=geo(st.croqui),c=CROP[cat];if(!c)return'0 -10 460 710';let y1,y2,w;
+  if(c.length===4){y1=Y0+c[0]*L.h;y2=L.y[c[1]]+c[2]*L.h;w=c[3]}else{y1=L.y[c[0]]+c[1]*L.h;y2=(c[2]==='floor'?FLOOR:L.y[c[2]])+c[3]*L.h;w=c[4]}
+  const H=y2-y1,W=Math.max(w,H*.78);return`${(CX-W/2).toFixed(0)} ${y1.toFixed(0)} ${W.toFixed(0)} ${H.toFixed(0)}`}
+function pthumb(id,cat,px){const L=geo(st.croqui);return`<svg viewBox="${vbox(cat)}" aria-hidden="true"><g opacity=".5">${body(L,'#fff',{mode:'lapis'})}${body(L,'#fff',{arms:1,mode:'lapis'})}</g>${id?figure({only:id,px,novol:1,mode:'final'}):''}</svg>`}
+function tecIcon(id,t){const c=col(id).c,pid='ti-'+id+'-'+t;const d=patDef(pid,c,t);return`<svg viewBox="0 0 36 36" aria-hidden="true">${d?`<defs>${d}</defs>`:''}<rect width="36" height="36" fill="${d?`url(#${pid})`:c}"/></svg>`}
+function optBlock(id){const c=col(id),cl=c.c.toLowerCase(),inPal=PAL.includes(cl);
+  return`<div class="opt" id="row-${id}"><b>${esc(GI[id].n)}: cor e tecido</b><div class="sws" role="group" aria-label="Cor de ${esc(GI[id].n)}">${PAL.map(h=>`<button type="button" class="sw0" data-col="${id}|${h}" style="background:${h}" aria-label="Cor ${h}" aria-pressed="${h===cl}"></button>`).join('')}<label class="swc${inPal?'':' on'}" title="Outra cor"><input type="color" data-c="${id}" value="${c.c}" aria-label="Outra cor para ${esc(GI[id].n)}"></label></div>
+  <div class="tcs" role="group" aria-label="Tecido de ${esc(GI[id].n)}">${TEC.map(([v,n])=>`<button type="button" class="tc" data-tec="${id}|${v}" aria-pressed="${v===c.t}" title="${n}">${tecIcon(id,v)}<span>${n.split(/[ \/(]/)[0]}</span></button>`).join('')}</div><p class="info">${esc(GI[id].info)}</p></div>`}
+let pOpen;try{pOpen=new Set(JSON.parse(localStorage.getItem('alinhavo.abertas')||'["corpo"]'))}catch(e){pOpen=new Set(['corpo'])}
+const savOpen=()=>{try{localStorage.setItem('alinhavo.abertas',JSON.stringify([...pOpen]))}catch(e){}};
 function drawPecas(){
+  const keep={};document.querySelectorAll('#pecas .strip').forEach(x=>keep[x.dataset.k]=x.scrollLeft);
   $('#pecas').innerHTML=CATS.map(([cat,lab])=>{
-    if(cat==='sobre'){const on=st.pecas.sobre||[];return`<div class="cat" id="cat-sobre"><b>${lab}</b><div class="chips">${G.filter(g=>g.cat==='sobre').map(g=>`<button type="button" data-s="${g.id}" aria-pressed="${on.includes(g.id)}">${esc(g.n)}</button>`).join('')}</div>${on.map(id=>`<div class="sob" id="row-${id}"><span>${esc(GI[id].n)}</span><input type="color" data-c="${id}" value="${col(id).c}" aria-label="Cor de ${esc(GI[id].n)}">${tecSel(id)}</div><p class="info">${esc(GI[id].info)}</p>`).join('')}</div>`}
-    const cur=st.pecas[cat];
-    return`<div class="cat" id="cat-${cat}"><b>${lab}</b><div class="pc"><select data-cat="${cat}" aria-label="${lab}">${selOpts(cat,cur)}</select>${cur?`<input type="color" data-c="${cur}" value="${col(cur).c}" aria-label="Cor">${tecSel(cur)}`:''}</div>${cur?`<p class="info">${esc(GI[cur].info)}</p>`:''}</div>`;
+    const multi=cat==='sobre',on=multi?(st.pecas.sobre||[]).filter(i=>GI[i]):(st.pecas[cat]&&GI[st.pecas[cat]]?[st.pecas[cat]]:[]);
+    const open=pOpen.has(cat),first=on[0];
+    const sub=on.length?on.map(i=>GI[i].n).join(', '):'Nenhuma';
+    let h=`<div class="pcat" id="cat-${cat}"><button type="button" class="cs" data-tog="${cat}" aria-expanded="${open}"><span class="th${first?'':' vz'}">${first?pthumb(first,cat,'s-'+cat+'-'):''}</span><span><b>${lab}</b><small>${esc(sub)}</small></span><span class="dt">${on.slice(0,4).map(i=>`<i style="background:${col(i).c}"></i>`).join('')}</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+    if(open){
+      const items=G.filter(g=>g.cat===cat);
+      h+=`<div class="pbody"><div class="strip" data-k="${cat}" role="group" aria-label="${lab}">${multi?'':`<button type="button" class="pi" data-pick="${cat}|" aria-pressed="${!on.length}"><span class="none">∅</span>Nenhuma</button>`}${items.map(g=>`<button type="button" class="pi" data-pick="${cat}|${g.id}" aria-pressed="${on.includes(g.id)}">${pthumb(g.id,cat,'p-'+g.id+'-')}${esc(g.n)}</button>`).join('')}</div>${on.map(optBlock).join('')}</div>`;
+    }
+    return h+'</div>';
   }).join('');
+  document.querySelectorAll('#pecas .strip').forEach(x=>{if(keep[x.dataset.k]!=null)x.scrollLeft=keep[x.dataset.k];else{const p=x.querySelector('[aria-pressed=true]');if(p)x.scrollLeft=p.offsetLeft-x.offsetLeft-8}});
 }
 function epState(e){const S={croqui:{...st.croqui,corpo:e.cp||st.croqui.corpo,grade:false,centro:false,modo:'final'},pecas:{sobre:[],...JSON.parse(JSON.stringify(e.pec))},cores:{}};for(const[k,v]of Object.entries(e.cor))S.cores[k]={c:v[0],t:v[1]};return S}
 const thumb=(e,px)=>`<svg viewBox="0 -10 460 710" aria-hidden="true">${figure({guides:false,px},epState(e))}</svg>`;
@@ -775,7 +884,12 @@ function drawFicha(){document.querySelectorAll('#ficha [data-k]').forEach(i=>i.v
 function all(){drawFicha();drawEps();drawCroqui();drawPecas();drawFig()}
 
 /* tabs */
-function tab(n){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+n))}
+function tab(n){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+n));try{localStorage.setItem('alinhavo.aba',n)}catch(e){}}
+const STEPS=[['ficha','Personagem'],['epoca','Época'],['croqui','Croqui'],['pecas','Peças'],['prancha','Prancha']];
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',`<span class="n" aria-hidden="true">${i+1}</span>`));
+STEPS.forEach(([id],i)=>{const t=document.getElementById('tab-'+id),pv=STEPS[i-1],nx=STEPS[i+1];t.insertAdjacentHTML('beforeend',`<div class="stepnav">${pv?`<button type="button" data-go="${pv[0]}">← ${pv[1]}</button>`:''}${nx?`<button type="button" class="nx" data-go="${nx[0]}">Próximo: ${nx[1]} →</button>`:''}</div>`)});
+document.querySelector('.panel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;tab(b.dataset.go);const p=document.querySelector('.panel'),r=p.getBoundingClientRect();if(r.top<0)p.scrollIntoView({behavior:'smooth',block:'start'})});
+const setTH=()=>document.documentElement.style.setProperty('--th',document.querySelector('.tabs').offsetHeight+'px');setTH();addEventListener('resize',setTH);
 const phone=()=>matchMedia('(max-width:720px)').matches;
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab(b.dataset.tab);if(phone())document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -784,8 +898,9 @@ $('#ficha').addEventListener('focusin',e=>{if(e.target.dataset.k)push()});
 $('#ficha').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st.ficha[k]=e.target.value;drawFig()});
 
 /* épocas */
-let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
-const pickEp=id=>{push();applyEp(st,id);drawEps();drawCroqui();drawPecas();drawFig();const e=EPS.find(x=>x.id===id);if(phone()){document.querySelector('.paper').scrollIntoView({behavior:'smooth',block:'start'});toast(e.n+' no croqui')}};
+let tt;const toast=(m,a)=>{const t=$('#toast'),b=$('#toastB');$('#toastT').textContent=m;b.hidden=!a;if(a){b.textContent=a[0];b.onclick=()=>{t.classList.remove('on');a[1]()}}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),a?4500:1800)};
+const toPaper=()=>document.querySelector('.paper').scrollIntoView({behavior:'smooth',block:'start'});
+const pickEp=id=>{push();applyEp(st,id);drawEps();drawCroqui();drawPecas();drawFig();const e=EPS.find(x=>x.id===id);miniPulse();if(phone()&&!paperVis)toast(e.n+' no croqui',['Ver',toPaper])};
 $('#egrp').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b)setGrp(b.dataset.grp)});
 $('#egrp').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...$('#egrp').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const j=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[j].click();$('#egrp').querySelectorAll('button')[j].focus()});
 $('#epPrev').addEventListener('click',()=>{const i=GRP.indexOf(epG);if(i>0)setGrp(GRP[i-1])});
@@ -805,17 +920,30 @@ $('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');i
 
 /* peças */
 const P_=$('#pecas');
-P_.addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.cat){push();st.pecas[t.dataset.cat]=t.value||null;st.ep=null;drawPecas();drawEps();drawFig()}
-  else if(t.dataset.t){push();col(t.dataset.t).t=t.value;drawFig()}});
 P_.addEventListener('focusin',e=>{if(e.target.dataset.c)push()});
 P_.addEventListener('input',e=>{const t=e.target;if(t.dataset.c){col(t.dataset.c).c=t.value;drawFig()}});
-P_.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;push();const id=b.dataset.s,s=st.pecas.sobre||(st.pecas.sobre=[]);const i=s.indexOf(id);i<0?s.push(id):s.splice(i,1);st.ep=null;drawPecas();drawEps();drawFig()});
-fig.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(!g)return;const gm=GI[g.dataset.g];tab('pecas');const el=document.getElementById(gm.cat==='sobre'?'row-'+gm.id:'cat-'+gm.cat);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+P_.addEventListener('change',e=>{if(e.target.dataset.c)drawPecas()});
+P_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tog){const c=b.dataset.tog;pOpen.has(c)?pOpen.delete(c):pOpen.add(c);savOpen();drawPecas();return}
+  if(b.dataset.pick!=null){const[cat,id]=b.dataset.pick.split('|');push();
+    if(cat==='sobre'){const s=st.pecas.sobre||(st.pecas.sobre=[]);const i=s.indexOf(id);i<0?s.push(id):s.splice(i,1)}
+    else st.pecas[cat]=id||null;
+    st.ep=null;drawPecas();drawEps();drawFig();miniPulse();return}
+  if(b.dataset.col){const[id,h]=b.dataset.col.split('|');push();col(id).c=h;drawPecas();drawFig();miniPulse();return}
+  if(b.dataset.tec){const[id,t]=b.dataset.tec.split('|');push();col(id).t=t;drawPecas();drawFig();miniPulse();return}
+});
+$('#pAbre').addEventListener('click',()=>{pOpen=new Set(CATS.map(c=>c[0]).filter(c=>c==='sobre'?(st.pecas.sobre||[]).length:st.pecas[c]));savOpen();drawPecas()});
+$('#pFecha').addEventListener('click',()=>{pOpen.clear();savOpen();drawPecas()});
+fig.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(!g)return;const gm=GI[g.dataset.g];tab('pecas');if(!pOpen.has(gm.cat)){pOpen.add(gm.cat);savOpen();drawPecas()}const el=document.getElementById('cat-'+gm.cat);if(el){el.scrollIntoView({block:phone()?'start':'center',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
 
 /* barra */
-$('#undo').addEventListener('click',()=>{const s=hist.pop();if(!s)return;st=JSON.parse(s);all()});
-$('#novo').addEventListener('click',()=>{push();st.pecas={sobre:[]};st.ep=null;all()});
+function undo(){const s=hist.pop();if(!s)return;fut.push(JSON.stringify(st));st=JSON.parse(s);all();updUR();miniPulse()}
+function redo(){const s=fut.pop();if(!s)return;hist.push(JSON.stringify(st));st=JSON.parse(s);all();updUR();miniPulse()}
+$('#undo').addEventListener('click',undo);$('#redo').addEventListener('click',redo);
+$('#novo').addEventListener('click',()=>{push();st.pecas={sobre:[]};st.ep=null;all();toast('Croqui sem roupa.',['Desfazer',undo])});
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase(),t=e.target;if(t.matches&&t.matches('input[type=text],textarea'))return;
+  if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();redo()}});
+updUR();
 
 /* ---------- prancha ---------- */
 function wrap(t,n){const w=String(t||'').split(/\s+/),out=[];let l='';for(const x of w){if((l+' '+x).trim().length>n){if(l)out.push(l);l=x}else l=(l+' '+x).trim()}if(l)out.push(l);return out}
@@ -841,7 +969,8 @@ function plate(){
 const msg=t=>{$('#msg').textContent=t};
 $('#png').addEventListener('click',()=>{
   msg('Gerando…');const svg=plate(),img=new Image();
-  img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=2200;cv.height=1560;const x=cv.getContext('2d');x.drawImage(img,0,0,2200,1560);const url=cv.toDataURL('image/png');$('#out').innerHTML=`<img alt="Prancha de figurino" src="${url}"><p>Para salvar: clique com o botão direito na imagem (ou toque e segure no celular) e escolha salvar imagem.</p>`;msg('Prancha pronta.')}catch(e){$('#out').innerHTML=`<img alt="Prancha de figurino" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;msg('Prancha pronta (formato SVG).')}};
+  img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=2200;cv.height=1560;const x=cv.getContext('2d');x.drawImage(img,0,0,2200,1560);const url=cv.toDataURL('image/png'),nm='prancha-'+(st.ficha.pers||'figurino').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'.png';$('#out').innerHTML=`<img alt="Prancha de figurino" src="${url}"><div class="dl"><a class="btn pri" href="${url}" download="${nm}">⤓ Baixar PNG</a>${navigator.canShare?'<button class="btn" type="button" id="shr">Compartilhar</button>':''}</div>`;msg('Prancha pronta.');
+  const sb=$('#shr');if(sb)sb.onclick=async()=>{try{const bl=await (await fetch(url)).blob(),fl=new File([bl],nm,{type:'image/png'});if(navigator.canShare({files:[fl]}))await navigator.share({files:[fl],title:'Prancha de figurino'});else msg('Este aparelho não compartilha imagens. Use Baixar PNG.')}catch(e){if(e.name!=='AbortError')msg('Não deu para compartilhar. Use Baixar PNG.')}}}catch(e){$('#out').innerHTML=`<img alt="Prancha de figurino" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;msg('Prancha pronta (formato SVG).')}};
   img.onerror=()=>msg('Não foi possível gerar a imagem neste navegador. Use Copiar SVG.');
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 });
@@ -889,7 +1018,7 @@ $('#libpt').innerHTML=LIBPT.map(([t,a,d,u])=>`<a role="note" style="cursor:defau
 $('#lib').innerHTML=LIB.map(([t,a,d,u,href])=>{const inner=`<em>${u}</em><b>${t}</b><span>${a}</span><span>${d}</span>`;return href?`<a href="${href}" target="_blank" rel="noopener">${inner}</a>`:`<a role="note" style="cursor:default">${inner}</a>`}).join('');
 $('#glo').innerHTML=[...G].sort((a,b)=>a.n.localeCompare(b.n,'pt')).map(g=>`<div><b>${esc(g.n)}</b><span>${esc(g.info)}</span></div>`).join('');
 
-drawGal();all();
+drawGal();all();try{const a=localStorage.getItem('alinhavo.aba');if(a&&document.getElementById('tab-'+a))tab(a)}catch(e){}
 
 /* ---------- croqui em 360° ---------- */
 {
@@ -924,7 +1053,7 @@ async function build(){if(busy){pend=true;return}busy=true;if(!grp)m3.textConten
   grp=ng;scene.add(grp);busy=false;m3.textContent='';draw();if(pend){pend=false;build()}}
 function loop(){if(!auto)return;ang+=.012;draw();raf=requestAnimationFrame(loop)}
 function setAuto(v){auto=v;au.setAttribute('aria-pressed',v);au.textContent=v?'❚❚ Parar':'▶ Girar sozinho';cancelAnimationFrame(raf);if(v)raf=requestAnimationFrame(loop)}
-async function toggle(){on=!on;btn.setAttribute('aria-pressed',on);btn.textContent=on?'✎ Voltar ao desenho':'↻ Girar 360°';box.hidden=!on;fig.style.display=on?'none':'';$('#modo').disabled=on;
+async function toggle(){on=!on;btn.setAttribute('aria-pressed',on);btn.innerHTML=on?'✎ <span>Voltar ao </span>desenho':'↻ <span>Girar </span>360°';box.hidden=!on;fig.style.display=on?'none':'';$('#modo').disabled=on;
   if(!on){setAuto(false);return}
   if(!ok3){m3.textContent='Carregando o 3D…';try{await loadThree();init()}catch(e){m3.textContent='Não foi possível abrir o 3D neste aparelho (é preciso internet na primeira vez e suporte a WebGL).';return}}
   size();build()}
@@ -950,7 +1079,7 @@ const inApp=/Instagram|FBAN|FBAV|WhatsApp|Line\/|; wv\)|GSA\//.test(ua);
 let deferred=null;
 if(onSite&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(!standalone)btn.hidden=false;
-if(!onSite)btn.textContent='⤓ Abrir versão para instalar';
+btn.innerHTML='⤓ <span class="xs">'+(onSite?'Instalar o app':'Abrir versão para instalar')+'</span><span class="xm">Instalar</span>';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
 window.addEventListener('appinstalled',()=>{btn.hidden=true;deferred=null});
 const show=h=>{bd.innerHTML=h;modal.classList.add('on');$('#instOk').focus()};

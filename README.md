@@ -18,7 +18,15 @@ O Alinhavo funciona como app (PWA): abre em tela cheia, tem ícone próprio e fu
 - **iPhone e iPad (Safari):** abra o site, toque em **Compartilhar** → **Adicionar à Tela de Início**.
 - Se o link foi aberto dentro do WhatsApp ou do Instagram, abra-o primeiro no navegador (Chrome ou Safari): navegadores internos não instalam apps.
 
-No celular, as abas ficam numa barra fixa embaixo da tela. No tablet, o croqui fica fixo ao lado do painel enquanto você trabalha.
+No celular, as abas ficam numa barra fixa embaixo da tela e um espelho do croqui acompanha a rolagem no canto, para ver cada troca de peça, cor ou tecido sem perder o lugar na lista. No tablet e no computador, o croqui fica fixo ao lado do painel enquanto você trabalha.
+
+### Usabilidade (versão 1.1)
+
+- As cinco abas seguem um caminho numerado (Personagem → Época → Croqui → Peças → Prancha), com botão de próximo passo no fim de cada uma.
+- Peças escolhidas pelo desenho: cada categoria abre uma faixa de miniaturas da peça no corpo, uma paleta de cores de tinturaria e amostras visuais de tecido.
+- Desfazer e refazer (Ctrl+Z e Ctrl+Shift+Z no computador); "Limpar" pode ser desfeito na hora pelo aviso.
+- A prancha pronta tem botão de baixar PNG e, no celular, de compartilhar direto pelo WhatsApp, e-mail ou outro app.
+- O app lembra a aba e as categorias abertas da última visita.
 
 ## O que o app faz
 
