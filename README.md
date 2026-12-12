@@ -1,5 +1,7 @@
 # Alinhavo
 
+![Alinhavo, criação de figurino](marca/alinhavo-assinatura.svg)
+
 **Criação de figurino sobre o croqui.**
 
 Alinhavo é um aplicativo web gratuito para criar figurinos de teatro: da ficha da personagem à prancha final, sobre um croqui ajustável ao corpo de quem vai vestir, com épocas tiradas da literatura de figurino e moda em domínio público.
@@ -25,6 +27,12 @@ No celular, as abas ficam numa barra fixa embaixo da tela. No tablet, o croqui f
 - **Etapas do desenho:** silhueta, lápis, aguada e acabado, seguindo o método de Constantin Guys descrito por Baudelaire.
 - **Croqui em 360°:** o botão Girar 360° transforma o desenho num volume que gira (frente, lado, costas, ângulo livre ou giro automático). O volume é calculado a partir do desenho de frente de cada peça, como um manequim de costura.
 - **Prancha de figurino:** croqui, ficha e materiais numa imagem para a costura e a direção. Os figurinos podem ser guardados no navegador.
+
+## Identidade visual
+
+O símbolo é um manequim de costura contornado por um alinhavo amarelo-giz, com alfinete rosa e agulha. No logotipo, o pingo do i é o alfinete e a linha alinhavada termina numa agulha. Cores: anil `#26318A`, papel `#FBFBFE`, tinta `#151A3C`, giz `#F4D23C` e alfinete `#E5466B`. Tipografia: Fraunces e Figtree.
+
+Guia completo e arquivos (SVG e PNG): https://gomesreuel.github.io/alinhavo/marca/ e pasta [`marca/`](marca/).
 
 ## Base bibliográfica
 

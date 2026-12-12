@@ -36,6 +36,7 @@ button{cursor:pointer}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
 .top h1{font-size:clamp(34px,5vw,50px);font-weight:800;letter-spacing:-.01em}
 .top h1 span{color:var(--giz)}
+.top .logo{display:block;height:clamp(44px,6vw,64px);width:auto;margin:0 0 4px -6px}
 .top p{margin:4px 0 0;max-width:60ch;color:#d9ddff}
 .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 #inst{min-height:44px;padding:0 18px;border-radius:12px;background:var(--giz);color:#151a3c;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
@@ -85,7 +86,7 @@ button{cursor:pointer}
 @media(min-width:721px) and (max-width:999px){.tabs button{flex-direction:column;gap:2px;font-size:13px;padding:6px 4px;flex:1 1 0}}
 @media(max-width:720px){
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
- .top h1{font-size:30px}.top p{display:none}
+ .top h1{font-size:30px}.top .logo{height:38px}.top p{display:none}
  .top .wrap{align-items:center}
  #inst{min-height:40px;padding:0 14px;font-size:15px}
  .ws{padding:12px 0 22px}
@@ -118,7 +119,7 @@ textarea{min-height:66px;resize:vertical}
 <header class="top">
   <div class="wrap">
     <div>
-      <h1>Alinhavo<span>.</span></h1>
+      <h1><img class="logo" src="marca/alinhavo-logotipo-negativo.svg" alt="Alinhavo" width="300" height="88"></h1>
       <p>Crie figurinos sobre o croqui: da ficha da personagem à prancha final, com épocas tiradas da literatura de figurino em domínio público.</p>
     </div>
     <a id="inst" href="https://gomesreuel.github.io/alinhavo/" target="_blank" rel="noopener" hidden>⤓ Instalar o app</a>
@@ -399,7 +400,7 @@ footer b{color:#fff}
 </section>
 
 <footer>
- <div class="wrap"><b>Alinhavo</b> — protótipo de app de criação de figurino. Concepção: Reuel Gomes; desenvolvido com Claude (Anthropic). Contato: reuel.aulas@gmail.com</div>
+ <div class="wrap"><img src="marca/alinhavo-logotipo-negativo.svg" alt="Alinhavo" height="40" style="display:block;height:40px;width:auto;margin-bottom:8px"><a href="marca/" style="color:#fff;font-weight:700">Identidade visual da marca</a> · <b>Alinhavo</b> — protótipo de app de criação de figurino. Concepção: Reuel Gomes; desenvolvido com Claude (Anthropic). Contato: reuel.aulas@gmail.com</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
