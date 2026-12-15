@@ -32,10 +32,11 @@ No celular, as abas ficam numa barra fixa embaixo da tela e um espelho do croqui
 
 - **Ficha da personagem:** espetáculo, cena, época, condição social, necessidades de cena, o que o figurino deve contar e a maneira de usar a roupa.
 - **Croqui ajustável:** 8, 9 ou 10 cabeças; corpo feminino, masculino ou neutro; largura do corpo; tom do manequim; grade de cabeças e linha de equilíbrio.
-- **48 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*; referências populares brasileiras; registros históricos de povos originários (Tupinambá segundo Léry, Alto Xingu segundo von den Steinen); e trajes africanos e afro-brasileiros (crioula baiana e malês segundo Querino, iorubás segundo Samuel Johnson, corte axânti segundo Bowdich).
+- **54 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*; referências populares brasileiras; registros históricos de povos originários (Tupinambá segundo Léry, Alto Xingu segundo von den Steinen); e trajes africanos e afro-brasileiros (crioula baiana e malês segundo Querino, iorubás segundo Samuel Johnson, corte axânti segundo Bowdich).
 - **Orixás no candomblé:** Exu, Ogum, Oxóssi, Omolu, Xangô, Iansã, Iemanjá, Oxum, Nanã e Oxalá, com roupa (saia de armação, saiote, calçolão, bantés, ojá) e insígnias (adê com chorão, capacete com mariô, filá de palha, oxê, abebé, ofá, xaxará, ibiri, paxorô, ogó), segundo Manuel Querino (1916) e A. B. Ellis (1894). Cada uma traz o lembrete de que roupa de orixá é sagrada e muda de casa para casa.
 - **Folguedos de Alagoas:** Guerreiro (mestre com chapéu de catedral, peitoral de espelhos e saiote de fitas; rainha), Pastoril (cordões encarnado e azul e a Diana), Chegança e Fandango (marujo e oficial), Reisado (cantadeira e vaqueiro com vara de fitas) e o Toiará do bumba-meu-boi alagoano, vestido de folhas, segundo Mello Moraes Filho.
-- **Mais de 110 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, pintura corporal e colares, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo, tiras tecidas em tear estreito e grafismo).
+- **Manifestações de Pernambuco:** caboclo de lança do maracatu rural (cabeleira de celofane, gola de lantejoulas, surrão de chocalhos, calça fofa, guiada, óculos e cravo), rei, rainha e dama do paço com a calunga do maracatu nação (segundo Pereira da Costa), passista de frevo com sombrinha e caboclinho com cocar, tanga de plumas e preaca.
+- **Mais de 120 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, pintura corporal e colares, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo, tiras tecidas em tear estreito e grafismo).
 - **Etapas do desenho:** silhueta, lápis, aguada e acabado, seguindo o método de Constantin Guys descrito por Baudelaire.
 - **Croqui em 360°:** o botão Girar 360° transforma o desenho num volume que gira (frente, lado, costas, ângulo livre ou giro automático). O volume é calculado a partir do desenho de frente de cada peça, como um manequim de costura.
 - **Prancha de figurino:** croqui, ficha e materiais numa imagem para a costura e a direção. Os figurinos podem ser guardados no navegador.
@@ -55,6 +56,8 @@ Povos originários e povos africanos: Jean de Léry (1578), Karl von den Steinen
 Orixás: Manuel Querino, *A raça africana e os seus costumes na Bahia* (1916; ed. *Costumes africanos no Brasil*, 1938); A. B. Ellis, *The Yoruba-speaking peoples of the Slave Coast of West Africa* (1894).
 
 Folguedos: Mello Moraes Filho, *Festas do Natal* (série *Costumes e tradições do Brazil*), com o bumba-meu-boi de Alagoas e o Reisado. Para aprofundar: Théo Brandão, *Folguedos natalinos de Alagoas* (1961), e o acervo do Museu Théo Brandão (UFAL).
+
+Pernambuco: F. A. Pereira da Costa, *Folk-lore pernambucano* (1908). Para aprofundar: os dossiês de registro do IPHAN sobre o frevo, o caboclinho e o maracatu de baque solto.
 
 Outras obras em domínio público: Racinet, *Le Costume historique*; Planché, *A Cyclopaedia of Costume*; Talbot Hughes, *Dress Design*; Hartman, *Instructive Costume Design*; Edith Young, *Student’s Manual of Fashion Drawing*; e outras listadas no app.
 
