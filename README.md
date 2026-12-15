@@ -32,8 +32,9 @@ No celular, as abas ficam numa barra fixa embaixo da tela e um espelho do croqui
 
 - **Ficha da personagem:** espetáculo, cena, época, condição social, necessidades de cena, o que o figurino deve contar e a maneira de usar a roupa.
 - **Croqui ajustável:** 8, 9 ou 10 cabeças; corpo feminino, masculino ou neutro; largura do corpo; tom do manequim; grade de cabeças e linha de equilíbrio.
-- **28 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*; referências populares brasileiras; registros históricos de povos originários (Tupinambá segundo Léry, Alto Xingu segundo von den Steinen); e trajes africanos e afro-brasileiros (crioula baiana e malês segundo Querino, iorubás segundo Samuel Johnson, corte axânti segundo Bowdich).
-- **Mais de 80 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, pintura corporal e colares, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo, tiras tecidas em tear estreito e grafismo).
+- **38 silhuetas de época:** da Grécia antiga aos anos 1920, organizadas como em *Três Séculos de Modas*; referências populares brasileiras; registros históricos de povos originários (Tupinambá segundo Léry, Alto Xingu segundo von den Steinen); e trajes africanos e afro-brasileiros (crioula baiana e malês segundo Querino, iorubás segundo Samuel Johnson, corte axânti segundo Bowdich).
+- **Orixás no candomblé:** Exu, Ogum, Oxóssi, Omolu, Xangô, Iansã, Iemanjá, Oxum, Nanã e Oxalá, com roupa (saia de armação, saiote, calçolão, bantés, ojá) e insígnias (adê com chorão, capacete com mariô, filá de palha, oxê, abebé, ofá, xaxará, ibiri, paxorô, ogó), segundo Manuel Querino (1916) e A. B. Ellis (1894). Cada uma traz o lembrete de que roupa de orixá é sagrada e muda de casa para casa.
+- **Mais de 100 peças:** vestes, corpetes, saias, calças, mangas, golas, sobreposições, cabelos, chapéus, calçados e acessórios, pintura corporal e colares, cada uma com cor e tecido (liso, listras, xadrez, poá, chita/brocado, renda, couro, veludo, tiras tecidas em tear estreito e grafismo).
 - **Etapas do desenho:** silhueta, lápis, aguada e acabado, seguindo o método de Constantin Guys descrito por Baudelaire.
 - **Croqui em 360°:** o botão Girar 360° transforma o desenho num volume que gira (frente, lado, costas, ângulo livre ou giro automático). O volume é calculado a partir do desenho de frente de cada peça, como um manequim de costura.
 - **Prancha de figurino:** croqui, ficha e materiais numa imagem para a costura e a direção. Os figurinos podem ser guardados no navegador.
@@ -49,6 +50,8 @@ Guia completo e arquivos (SVG e PNG): https://gomesreuel.github.io/alinhavo/marc
 Edições em português mediadas por Reuel Gomes da Silva: *Três Séculos de Modas* (João Affonso, 1923), *O pintor da vida moderna* (Charles Baudelaire, 1863), *Do dandismo e de George Brummell* (Barbey d’Aurevilly, 1845), *Vida vertiginosa* (João do Rio, 1911) e *O século de Luís XIV* (Voltaire, 1751).
 
 Povos originários e povos africanos: Jean de Léry (1578), Karl von den Steinen (1894), Couto de Magalhães (1876), Debret (1834–1839), Rugendas (1835), Manuel Querino (1916), Samuel Johnson (1921) e T. E. Bowdich (1819). O app indica quando o registro é de um viajante europeu e lembra que pintura corporal, plumária, contas e panos são marcas de identidade e fé, não fantasia: para levar essas personagens à cena, trabalhe com artistas e consultores dessas culturas.
+
+Orixás: Manuel Querino, *A raça africana e os seus costumes na Bahia* (1916; ed. *Costumes africanos no Brasil*, 1938); A. B. Ellis, *The Yoruba-speaking peoples of the Slave Coast of West Africa* (1894).
 
 Outras obras em domínio público: Racinet, *Le Costume historique*; Planché, *A Cyclopaedia of Costume*; Talbot Hughes, *Dress Design*; Hartman, *Instructive Costume Design*; Edith Young, *Student’s Manual of Fashion Drawing*; e outras listadas no app.
 
