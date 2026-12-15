@@ -10,8 +10,8 @@ license: MIT
 doi: "10.5281/zenodo.25109098"
 url: "https://gomesreuel.github.io/alinhavo/"
 repository-code: "https://github.com/gomesreuel/alinhavo"
-version: "1.0.0"
-date-released: "2026-12-11"
+version: "1.1.0"
+date-released: "2026-12-15"
 keywords:
   - figurino
   - croqui
