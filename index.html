@@ -227,6 +227,19 @@ textarea{min-height:66px;resize:vertical}
 .vb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 #vars[hidden]{display:none}
 body .egrp .mini{background:var(--mb,#fbfbfe)}
+.emnf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 14px}
+.emnf[hidden]{display:none}
+.emnf button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px 4px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13px;line-height:1.15;text-align:left;color:var(--ink)}
+.emnf button.all{padding-left:12px}
+.emnf .mm{flex:none;width:30px;height:44px;background:#fbfbfe;border-radius:8px;overflow:hidden;display:flex;justify-content:center}
+.emnf .mm svg{width:30px;height:44px}
+.emnf small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.emnf button[aria-pressed=true]{background:var(--anil);border-color:var(--anil);color:#fff}
+.emnf button[aria-pressed=true] small{color:#d9ddff}
+.quadro h4.rg{font:800 15px/1.2 Figtree,sans-serif;color:var(--ink);margin:18px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.quadro h4.rg:first-child{border-top:0;padding-top:0;margin-top:0}
+.quadro h5.eg{font:700 12.5px/1.2 Figtree,sans-serif;color:var(--muted);margin:10px 0 6px}
+@media(max-width:720px){.emnf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -372,12 +385,14 @@ body .egrp button[aria-pressed=true] .mini{box-shadow:0 0 0 2px #fff8}
       <h3>Silhuetas de época</h3>
       <p class="hint">Cada época veste o croqui com sua silhueta característica. Depois ajuste peça por peça.</p>
       <div class="quadro">
-        <p class="ql">Épocas e lugares</p>
+        <p class="ql">Regiões e épocas</p>
         <div class="egrp" id="egrp" role="toolbar" aria-label="Escolher grupo de épocas"></div>
+        <p class="ql" id="emql" hidden>Manifestações</p>
+        <div class="emnf" id="emnf" role="toolbar" aria-label="Escolher manifestação ou folguedo" hidden></div>
         <p class="ql" id="eql">Figurinos</p>
         <div class="eps" id="eps"></div>
       </div>
-      <div class="epnav"><button type="button" id="epPrev">← Grupo anterior</button><button type="button" id="epNext">Próximo grupo →</button></div>
+      <div class="epnav"><button type="button" id="epPrev">← Anterior</button><button type="button" id="epNext">Próximo →</button></div>
       <div class="epnote" id="epnote"></div>
     </div>
 
@@ -1217,24 +1232,51 @@ function drawPecas(){
 function epState(e){const S={croqui:{...st.croqui,corpo:e.cp||st.croqui.corpo,grade:false,centro:false,modo:'final'},pecas:{sobre:[],...JSON.parse(JSON.stringify(e.pec))},cores:{}};for(const[k,v]of Object.entries(e.cor))S.cores[k]={c:v[0],t:v[1]};return S}
 const thumb=(e,px)=>`<svg viewBox="0 -10 460 710" aria-hidden="true">${figure({guides:false,px},epState(e))}</svg>`;
 const GSH={'Antiguidade a 1700':['Até 1700','Grécia ao barroco'],'1701 a 1800':['1701–1800','Século XVIII'],'1801 a 1900':['1801–1900','Século XIX'],'1901 a 1925':['1901–1925','Belle Époque e anos 20'],'Brasil popular':['Brasil popular','Roça e sertão'],'Alagoas: ciclo natalino':['Alagoas','Natal'],'Alagoas: danças, devoções e cortejos':['Alagoas','Danças e cortejos'],'Manifestações de Pernambuco':['Pernambuco','Maracatu, frevo, boi, ursos, mascarados'],'Carnaval: escolas de samba':['Carnaval','Escolas de samba'],'Pernambuco: maracatu rural':['Maracatu rural','Baque solto, Mata Norte'],'Pernambuco: cavalo-marinho':['Cavalo-marinho','Figuras e galantes'],'Pernambuco: Baile do Menino Deus':['Baile do Menino Deus','Auto de Natal do Recife'],'Povos originários (registros históricos)':['Povos originários','Registros históricos'],'Orixás no candomblé (Bahia, registros históricos)':['Orixás','Roupa e insígnias'],'Povos africanos e afro-brasileiros':['Africanos e afro-brasileiros','Bahia, iorubás, axântis']};
-let epG='todas';try{epG=localStorage.getItem('alinhavo.grupo')||'todas'}catch(e){}
-if(epG!=='todas'&&!GRP.includes(epG))epG='todas';
+const MAN={pastora_encarnado:'Pastoril',pastora_azul:'Pastoril',diana:'Pastoril',borboleta:'Pastoril',velho_pastoril:'Pastoril',anjo_gabriel:'Presépio',lusbel:'Presépio',cantadeira:'Reisado',mestra_reisado:'Reisado',reisado_figurante:'Reisado',vaqueiro_reis:'Reisado',mateus:'Reisado',guerreiro_mestre:'Guerreiro',guerreiro_rainha:'Guerreiro',indio_peri:'Guerreiro',almirante:'Chegança e Fandango',maruja:'Chegança e Fandango',marujo:'Chegança e Fandango',oficial:'Chegança e Fandango',rei_mouro:'Chegança e Fandango',catirina:'Bumba-meu-boi',toiara:'Bumba-meu-boi',pai_francisco:'Bumba-meu-boi',negra_costa:'Negra da Costa',pai_velho_negra:'Negra da Costa',rei_quilombo:'Quilombo',rainha_quilombo:'Quilombo',quilombola:'Quilombo',caboclo_quilombo:'Quilombo',sambista_matuto:'Samba-de-Matuto',taieira:'Taieira',baiana_folguedo:'Baianas',mestra_baianas:'Baianas',coquista:'Coco',coquista_homem:'Coco',quadrilha_dama:'Quadrilha',quadrilha_matuto:'Quadrilha',guarda_maracatu:'Maracatu de Alagoas',mane_rosario:'Mané do Rosário',bando_tapera:'Bando da Tapera',sao_goncalo_m:'Dança de São Gonçalo',sao_goncalo_h:'Dança de São Gonçalo',caboclinha_al:'Caboclinho de Alagoas',pai_velho_cab:'Caboclinho de Alagoas',cambinda:'Cambindas',mestra_cambinda:'Cambindas',
+ baiana_maracatu:'Maracatu nação',dama_paco:'Maracatu nação',rei_maracatu:'Maracatu nação',rainha_maracatu:'Maracatu nação',passista:'Frevo e blocos líricos',morcego:'Frevo e blocos líricos',porta_estandarte:'Frevo e blocos líricos',pierro_bloco:'Frevo e blocos líricos',dama_bloco:'Frevo e blocos líricos',caboclinho:'Caboclinho',cacica:'Caboclinho',alma:'Turmas de mascarados',fantastico:'Turmas de mascarados',palhaco_turma:'Turmas de mascarados',papangu:'Turmas de mascarados',urso:'Urso de carnaval',italiano:'Urso de carnaval',caipora:'Boi de carnaval',capitao_cavalo:'Boi de carnaval',mateus_bastiao:'Boi de carnaval',padre_boi:'Boi de carnaval'};
+const GMAN={'Pernambuco: maracatu rural':'Maracatu rural','Pernambuco: cavalo-marinho':'Cavalo-marinho','Pernambuco: Baile do Menino Deus':'Baile do Menino Deus','Carnaval: escolas de samba':'Escolas de samba','Brasil popular':'Roça e sertão'};
+const REGS=[
+ {n:'Linha do tempo',d:'Da Antiguidade a 1925',g:['Antiguidade a 1700','1701 a 1800','1801 a 1900','1901 a 1925']},
+ {n:'Povos e matrizes',d:'Indígenas, africanos, orixás',g:['Povos originários (registros históricos)','Povos africanos e afro-brasileiros','Orixás no candomblé (Bahia, registros históricos)']},
+ {n:'Brasil popular',d:'Roça e sertão',g:['Brasil popular']},
+ {n:'Alagoas',d:'Folguedos, danças e devoções',g:['Alagoas: ciclo natalino','Alagoas: danças, devoções e cortejos'],o:['Pastoril','Presépio','Reisado','Guerreiro','Chegança e Fandango','Bumba-meu-boi','Baianas','Taieira','Negra da Costa','Quilombo','Cambindas','Maracatu de Alagoas','Caboclinho de Alagoas','Coco','Samba-de-Matuto','Quadrilha','Mané do Rosário','Bando da Tapera','Dança de São Gonçalo']},
+ {n:'Pernambuco',d:'Maracatus, frevo, boi, cavalo-marinho',g:['Manifestações de Pernambuco','Pernambuco: maracatu rural','Pernambuco: cavalo-marinho','Pernambuco: Baile do Menino Deus'],o:['Maracatu nação','Maracatu rural','Cavalo-marinho','Caboclinho','Frevo e blocos líricos','Turmas de mascarados','Urso de carnaval','Boi de carnaval','Baile do Menino Deus']},
+ {n:'Rio de Janeiro',d:'Carnaval das escolas de samba',g:['Carnaval: escolas de samba']}];
+const regOf=e=>REGS.find(r=>r.g.includes(e.g));
+const manOf=e=>MAN[e.id]||GMAN[e.g]||(GSH[e.g]?GSH[e.g][0]:e.g);
+function mansOf(r){const seen=[];EPS.filter(e=>r.g.includes(e.g)).sort((x,y)=>r.g.indexOf(x.g)-r.g.indexOf(y.g)).forEach(e=>{const m=manOf(e);if(!seen.includes(m))seen.push(m)});if(r.o)seen.sort((x,y)=>(r.o.indexOf(x)+999)%999-(r.o.indexOf(y)+999)%999);return seen}
+const MDESC={'Até 1700':'Grécia ao barroco','1701–1800':'Século XVIII','1801–1900':'Século XIX','1901–1925':'Belle Époque e anos 20'};
+let epR='todas',epM='todas';try{epR=localStorage.getItem('alinhavo.regiao')||'todas';epM=localStorage.getItem('alinhavo.manif')||'todas'}catch(e){}
+if(epR!=='todas'&&!REGS.some(r=>r.n===epR)){epR='todas';epM='todas'}
+const MB=['#e9ecff','#fbf1c7','#ece6fb','#fbe4ea','#dff1e8','#fde7d6'];
+const mini3=(fs,px)=>{const pick=fs.length<3?fs:[fs[0],fs[Math.floor(fs.length/2)],fs[fs.length-1]];return pick.map(f=>thumb(f,px+f.id+'-')).join('')};
+const shortN=n=>{const i=n.indexOf(': ');const t=i>0?n.slice(i+2):n;return t.charAt(0).toUpperCase()+t.slice(1)};
+const epBtn=e=>`<button type="button" class="ep" data-ep="${e.id}" aria-pressed="${st.ep===e.id}" title="${esc(e.n)}">${thumb(e,'e-'+e.id+'-')}<b>${esc(shortN(e.n))}</b><span>${esc(e.p)}</span></button>`;
 function drawEps(){
-  const n=g=>EPS.filter(e=>e.g===g).length;
-  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}"><span class="mini all">${EPS.length}</span><span>Todas<small>todas as épocas</small></span></button>`+GRP.map(g=>{const fs=EPS.filter(e=>e.g===g),pick=fs.length<3?fs:[fs[0],fs[Math.floor(fs.length/2)],fs[fs.length-1]];const MB=['#e9ecff','#fbf1c7','#ece6fb','#fbe4ea','#dff1e8','#fde7d6'];return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}" title="${esc(g)}"><span class="mini" style="--mb:${MB[GRP.indexOf(g)%MB.length]}">${pick.map(f=>thumb(f,'g-'+f.id+'-')).join('')}</span><span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
-  $('#eql').textContent=epG==='todas'?'Figurinos de todas as épocas':'Figurinos: '+GSH[epG][0]+' · '+GSH[epG][1];
-  const show=epG==='todas'?GRP:[epG];
-  $('#eps').classList.toggle('one',epG!=='todas');
-  $('#eps').innerHTML=show.map(gn=>`<h4 class="eg">${gn}</h4><div class="epg">${EPS.filter(e=>e.g===gn).map(e=>`<button type="button" class="ep" data-ep="${e.id}" aria-pressed="${st.ep===e.id}">${thumb(e,'e-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('')}</div>`).join('');
-  const gi=GRP.indexOf(epG);
-  $('#epPrev').hidden=gi<=0;$('#epNext').hidden=gi>=GRP.length-1;
-  $('#epPrev').textContent='← '+(gi>0?GSH[GRP[gi-1]][0]:'');$('#epNext').textContent=(gi<0?GSH[GRP[0]][0]:gi<GRP.length-1?GSH[GRP[gi+1]][0]:'')+' →';
-  
+  const R=REGS.find(r=>r.n===epR),ms=R?mansOf(R):[];
+  if(R&&epM!=='todas'&&!ms.includes(epM))epM='todas';
+  $('#egrp').innerHTML=`<button type="button" class="all" data-reg="todas" aria-pressed="${epR==='todas'}"><span class="mini all">${EPS.length}</span><span>Todas<small>todas as regiões</small></span></button>`+REGS.map((r,i)=>{const fs=EPS.filter(e=>r.g.includes(e.g));return`<button type="button" data-reg="${esc(r.n)}" aria-pressed="${epR===r.n}" title="${esc(r.d)}"><span class="mini" style="--mb:${MB[i%MB.length]}">${mini3(fs,'g-')}</span><span>${esc(r.n)}<small>${esc(r.d)} · ${fs.length}</small></span></button>`}).join('');
+  const mb=$('#emnf');
+  if(R&&ms.length>1){mb.hidden=false;$('#emql').hidden=false;$('#emql').textContent=(R.n==='Linha do tempo'?'Épocas':R.n==='Povos e matrizes'?'Povos e tradições':'Manifestações e folguedos')+' · '+R.n;
+    mb.innerHTML=`<button type="button" class="all" data-man="todas" aria-pressed="${epM==='todas'}"><span>Todos<small>${EPS.filter(e=>R.g.includes(e.g)).length} figurinos</small></span></button>`+ms.map(m=>{const fs=EPS.filter(e=>R.g.includes(e.g)&&manOf(e)===m);return`<button type="button" data-man="${esc(m)}" aria-pressed="${epM===m}"><span class="mm">${thumb(fs[0],'m-'+fs[0].id+'-')}</span><span>${esc(m)}<small>${MDESC[m]?esc(MDESC[m])+' · ':''}${fs.length}</small></span></button>`}).join('')}
+  else{mb.hidden=true;$('#emql').hidden=true;mb.innerHTML=''}
+  $('#eql').textContent=!R?'Figurinos de todas as regiões':epM==='todas'||ms.length<2?'Figurinos: '+R.n:'Figurinos: '+R.n+' · '+epM;
+  $('#eps').classList.toggle('one',!!R&&(epM!=='todas'||ms.length<2));
+  let html='';
+  if(!R)html=REGS.map(r=>`<h4 class="eg rg">${esc(r.n)}</h4>`+mansOf(r).map(m=>`<h5 class="eg">${esc(m)}</h5><div class="epg">${EPS.filter(e=>r.g.includes(e.g)&&manOf(e)===m).map(epBtn).join('')}</div>`).join('')).join('');
+  else{const show=epM==='todas'?ms:[epM];html=show.map(m=>`${show.length>1?`<h4 class="eg">${esc(m)}</h4>`:''}<div class="epg">${EPS.filter(e=>R.g.includes(e.g)&&manOf(e)===m).map(epBtn).join('')}</div>`).join('')}
+  $('#eps').innerHTML=html;
+  // navegação anterior/próximo: entre manifestações da região, ou entre regiões
+  let list,cur;if(R&&ms.length>1){list=ms;cur=epM==='todas'?-1:ms.indexOf(epM)}else{list=REGS.map(r=>r.n);cur=REGS.findIndex(r=>r.n===epR)}
+  $('#epPrev').hidden=cur<=0;$('#epNext').hidden=cur>=list.length-1;
+  $('#epPrev').textContent='← '+(cur>0?list[cur-1]:'');$('#epNext').textContent=(cur<list.length-1?list[cur+1]:'')+' →';
   const e=EPS.find(x=>x.id===st.ep);
   $('#epnote').innerHTML=e?`<b>${esc(e.n)} (${esc(e.p)})</b><br>${esc(e.nota)}${QV[e.id]?`<br><b>Quem veste:</b> ${esc(QV[e.id])}`:''}${e.f.length?`<br><span style="color:var(--muted)">Para aprofundar: ${e.f.map(k=>esc(SRC[k])).join('; ')}.</span>`:''}`:'Figurino livre: escolha as peças à mão.';
   $('#tl').innerHTML=EPS.map(e=>`<button type="button" data-ep="${e.id}">${thumb(e,'t-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('');
 }
-function setGrp(g){epG=g;try{localStorage.setItem('alinhavo.grupo',g)}catch(e){}drawEps();const t=$('#eql');const top=t.getBoundingClientRect().top;if(top<0||top>innerHeight*.7)t.scrollIntoView({behavior:'smooth',block:'start'})}
+function setReg(r){epR=r;epM='todas';try{localStorage.setItem('alinhavo.regiao',r);localStorage.setItem('alinhavo.manif','todas')}catch(e){}drawEps();goEql()}
+function setMan(m){epM=m;try{localStorage.setItem('alinhavo.manif',m)}catch(e){}drawEps();goEql()}
+function goEql(){const t=$('#emnf').hidden?$('#eql'):$('#emql');const top=t.getBoundingClientRect().top;if(top<0||top>innerHeight*.7)t.scrollIntoView({behavior:'smooth',block:'start'})}
 function drawCroqui(){
   const c=st.croqui;
   document.querySelectorAll('#segN button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===+c.n));
@@ -1265,10 +1307,11 @@ $('#ficha').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return
 let tt;const toast=(m,a)=>{const t=$('#toast'),b=$('#toastB');$('#toastT').textContent=m;b.hidden=!a;if(a){b.textContent=a[0];b.onclick=()=>{t.classList.remove('on');a[1]()}}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),a?4500:1800)};
 const toPaper=()=>document.querySelector('.paper').scrollIntoView({behavior:'smooth',block:'start'});
 const pickEp=id=>{push();applyEp(st,id);drawEps();drawCroqui();drawPecas();drawFig();const e=EPS.find(x=>x.id===id);miniPulse();if(phone()&&!paperVis)toast(e.n+' no croqui',['Ver',toPaper])};
-$('#egrp').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b)setGrp(b.dataset.grp)});
+$('#egrp').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b)setReg(b.dataset.reg)});
+$('#emnf').addEventListener('click',e=>{const b=e.target.closest('[data-man]');if(b)setMan(b.dataset.man)});
 $('#egrp').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...$('#egrp').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const j=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[j].click();$('#egrp').querySelectorAll('button')[j].focus()});
-$('#epPrev').addEventListener('click',()=>{const i=GRP.indexOf(epG);if(i>0)setGrp(GRP[i-1])});
-$('#epNext').addEventListener('click',()=>{const i=GRP.indexOf(epG);setGrp(GRP[Math.min(GRP.length-1,i+1)])});
+$('#epPrev').addEventListener('click',()=>{const R=REGS.find(r=>r.n===epR),ms=R?mansOf(R):[];if(R&&ms.length>1){const i=ms.indexOf(epM);if(i>0)setMan(ms[i-1])}else{const i=REGS.findIndex(r=>r.n===epR);if(i>0)setReg(REGS[i-1].n)}});
+$('#epNext').addEventListener('click',()=>{const R=REGS.find(r=>r.n===epR),ms=R?mansOf(R):[];if(R&&ms.length>1){const i=ms.indexOf(epM);if(i<ms.length-1)setMan(ms[i+1])}else{const i=REGS.findIndex(r=>r.n===epR);if(i<REGS.length-1)setReg(REGS[i+1].n)}});
 $('#eps').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(b)pickEp(b.dataset.ep)});
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-ep]');if(!b)return;pickEp(b.dataset.ep);tab('epoca');document.querySelector('.ws').scrollIntoView({behavior:'smooth'})});
 $('#modo').addEventListener('change',e=>{push();st.croqui.modo=e.target.value;drawFig()});
