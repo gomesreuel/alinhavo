@@ -321,12 +321,36 @@ textarea{min-height:66px;resize:vertical}
 .ep .sw i{width:18px;height:10px;border-radius:3px;border:1px solid #0002}
 .ep[aria-pressed=true]{border-color:var(--pin);box-shadow:0 0 0 2px var(--pin) inset}
 .epnote{margin-top:12px;padding:12px 14px;border-left:4px solid var(--giz);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px}
+/* quadro único de miniaturas */
+.quadro{border:1px solid var(--line);border-radius:16px;background:var(--soft);padding:12px;margin-bottom:12px}
+.quadro .ql{font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+body .tab .egrp{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;overflow:visible;margin:0 0 14px;padding:0;background:none;backdrop-filter:none;border:0}
+body .egrp button{display:grid;justify-items:center;align-content:start;gap:4px;min-height:0;padding:6px 6px 8px;border-radius:12px;text-align:center;font-size:13px}
+body .egrp button.all{padding:6px 6px 8px}
+body .egrp .mini{display:flex;justify-content:center;height:62px;width:100%;background:#fbfbfe;border-radius:8px;overflow:hidden}
+body .egrp .mini svg{width:34px;height:62px;background:none;border-radius:0;margin:0 -5px}
+body .egrp .mini.all{align-items:center;font:800 22px Figtree,sans-serif;color:var(--anil)}
+body .egrp button[aria-pressed=true] .mini{box-shadow:0 0 0 2px #fff8}
+.quadro .epg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.quadro .ep{padding:5px 5px 7px;gap:1px;border-radius:10px}
+.quadro .ep svg{height:104px;margin-bottom:3px}
+.quadro .ep b{font-size:12.5px;line-height:1.2}
+.quadro .ep span{font-size:11.5px;line-height:1.2}
+.quadro .eps.one .epg{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.quadro .eps.one .ep svg{height:124px}
+.quadro .eg{margin:12px 0 6px}
+.quadro .eps.one .eg{display:none}
+@media(max-width:720px){body .tab .egrp{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px;padding:0}.quadro{padding:10px;margin:0 -4px 12px}.quadro .epg,.quadro .eps.one .epg{grid-template-columns:repeat(3,minmax(0,1fr))}.quadro .ep svg,.quadro .eps.one .ep svg{height:104px}}
 </style>
     <div class="tab" id="tab-epoca">
       <h3>Silhuetas de época</h3>
       <p class="hint">Cada época veste o croqui com sua silhueta característica. Depois ajuste peça por peça.</p>
-      <div class="egrp" id="egrp" role="toolbar" aria-label="Escolher grupo de épocas"></div>
-      <div class="eps" id="eps"></div>
+      <div class="quadro">
+        <p class="ql">Épocas e lugares</p>
+        <div class="egrp" id="egrp" role="toolbar" aria-label="Escolher grupo de épocas"></div>
+        <p class="ql" id="eql">Figurinos</p>
+        <div class="eps" id="eps"></div>
+      </div>
       <div class="epnav"><button type="button" id="epPrev">← Grupo anterior</button><button type="button" id="epNext">Próximo grupo →</button></div>
       <div class="epnote" id="epnote"></div>
     </div>
@@ -1079,19 +1103,20 @@ let epG='todas';try{epG=localStorage.getItem('alinhavo.grupo')||'todas'}catch(e)
 if(epG!=='todas'&&!GRP.includes(epG))epG='todas';
 function drawEps(){
   const n=g=>EPS.filter(e=>e.g===g).length;
-  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}">Todas<small>${EPS.length} épocas</small></button>`+GRP.map(g=>{const f=EPS.find(e=>e.g===g);return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}">${thumb(f,'g-'+f.id+'-')}<span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
+  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}"><span class="mini all">${EPS.length}</span><span>Todas<small>todas as épocas</small></span></button>`+GRP.map(g=>{const fs=EPS.filter(e=>e.g===g),pick=fs.length<3?fs:[fs[0],fs[Math.floor(fs.length/2)],fs[fs.length-1]];return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}" title="${esc(g)}"><span class="mini">${pick.map(f=>thumb(f,'g-'+f.id+'-')).join('')}</span><span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
+  $('#eql').textContent=epG==='todas'?'Figurinos de todas as épocas':'Figurinos: '+GSH[epG][0]+' · '+GSH[epG][1];
   const show=epG==='todas'?GRP:[epG];
   $('#eps').classList.toggle('one',epG!=='todas');
   $('#eps').innerHTML=show.map(gn=>`<h4 class="eg">${gn}</h4><div class="epg">${EPS.filter(e=>e.g===gn).map(e=>`<button type="button" class="ep" data-ep="${e.id}" aria-pressed="${st.ep===e.id}">${thumb(e,'e-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('')}</div>`).join('');
   const gi=GRP.indexOf(epG);
   $('#epPrev').hidden=gi<=0;$('#epNext').hidden=gi>=GRP.length-1;
   $('#epPrev').textContent='← '+(gi>0?GSH[GRP[gi-1]][0]:'');$('#epNext').textContent=(gi<0?GSH[GRP[0]][0]:gi<GRP.length-1?GSH[GRP[gi+1]][0]:'')+' →';
-  const sel=$('#egrp [aria-pressed=true]'),bar=$('#egrp');if(sel&&bar.clientWidth)bar.scrollLeft=sel.offsetLeft-(bar.clientWidth-sel.offsetWidth)/2;
+  
   const e=EPS.find(x=>x.id===st.ep);
   $('#epnote').innerHTML=e?`<b>${esc(e.n)} (${esc(e.p)})</b><br>${esc(e.nota)}${QV[e.id]?`<br><b>Quem veste:</b> ${esc(QV[e.id])}`:''}${e.f.length?`<br><span style="color:var(--muted)">Para aprofundar: ${e.f.map(k=>esc(SRC[k])).join('; ')}.</span>`:''}`:'Figurino livre: escolha as peças à mão.';
   $('#tl').innerHTML=EPS.map(e=>`<button type="button" data-ep="${e.id}">${thumb(e,'t-'+e.id+'-')}<b>${esc(e.n)}</b><span>${esc(e.p)}</span></button>`).join('');
 }
-function setGrp(g){epG=g;try{localStorage.setItem('alinhavo.grupo',g)}catch(e){}drawEps();const t=$('#egrp');if(phone()||matchMedia('(max-width:999px)').matches){const top=t.getBoundingClientRect().top;if(top<0||top>innerHeight*.5)t.scrollIntoView({behavior:'smooth',block:'start'})}}
+function setGrp(g){epG=g;try{localStorage.setItem('alinhavo.grupo',g)}catch(e){}drawEps();const t=$('#eql');const top=t.getBoundingClientRect().top;if(top<0||top>innerHeight*.7)t.scrollIntoView({behavior:'smooth',block:'start'})}
 function drawCroqui(){
   const c=st.croqui;
   document.querySelectorAll('#segN button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===+c.n));
