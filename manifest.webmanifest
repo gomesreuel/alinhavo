@@ -3,7 +3,7 @@
   "short_name": "Alinhavo",
   "description": "Crie figurinos sobre o croqui: da ficha da personagem à prancha final, com épocas tiradas da literatura de figurino em domínio público.",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "/alinhavo/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
