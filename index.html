@@ -204,12 +204,36 @@ textarea{min-height:66px;resize:vertical}
 .dl a{text-decoration:none;display:inline-flex;align-items:center}
 /* ---- cabeçalho no celular ---- */
 @media(max-width:720px){.top .wrap{flex-wrap:nowrap}#inst{font-size:14px;padding:0 12px;white-space:nowrap}}
+/* ---- inspirado no Croqui Minuto: passos, busca, variações, técnico ---- */
+.passos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.passos button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-weight:700;font-size:14px}
+.passos i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--anil);font-style:normal;font-weight:800}
+@media(hover:hover){.passos button:hover{background:#ffffff2a}}
+@media(max-width:720px){.passos{display:none}}
+.pbusca{margin:0 0 12px}
+.pbusca input{width:100%;min-height:46px;padding:10px 14px 10px 40px;border-radius:12px;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c819c' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 12px center/20px no-repeat;font:inherit;color:var(--ink)}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.pres:empty{display:none}
+.pres p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.pres .pi small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+#vars{margin:8px 0 10px;padding:10px;border:1px solid #d4d7ea;border-radius:14px;background:#f5f6fd}
+#vars .vh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px;color:#151a3c}
+#vars .vh span{font-size:13px;color:#5b6080}
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vg button{padding:4px;border-radius:12px;border:1px solid #d4d7ea;background:#fff}
+.vg button:nth-child(4n+1){background:#e9ecff}.vg button:nth-child(4n+2){background:#fbf1c7}.vg button:nth-child(4n+3){background:#ece6fb}.vg button:nth-child(4n+4){background:#fbe4ea}
+.vg svg{width:100%;height:auto;display:block}
+@media(hover:hover){.vg button:hover{border-color:var(--anil);transform:translateY(-2px)}}
+.vb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+#vars[hidden]{display:none}
+body .egrp .mini{background:var(--mb,#fbfbfe)}
 </style>
 <header class="top">
   <div class="wrap">
     <div>
       <h1><img class="logo" src="marca/alinhavo-logotipo-negativo.svg" alt="Alinhavo" width="300" height="88"></h1>
       <p>Crie figurinos sobre o croqui: da ficha da personagem à prancha final, com épocas tiradas da literatura de figurino em domínio público.</p>
+      <nav class="passos" aria-label="Croqui em 3 passos"><button type="button" data-go="epoca"><i>1</i>Escolha uma época</button><button type="button" data-go="pecas"><i>2</i>Troque peças e tecidos</button><button type="button" data-go="prancha"><i>3</i>Baixe a prancha</button></nav>
     </div>
     <a id="inst" href="https://gomesreuel.github.io/alinhavo/" target="_blank" rel="noopener" hidden>⤓ Instalar o app</a>
   </div>
@@ -227,13 +251,15 @@ textarea{min-height:66px;resize:vertical}
       <div class="cap" id="cap"></div>
       <div class="tb">
         <label class="sr" for="modo">Etapa do desenho</label>
-        <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option></select>
+        <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option><option value="tec">Desenho técnico</option></select>
         <button class="btn ic" id="undo" type="button" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Desfazer</span></button>
         <button class="btn ic" id="redo" type="button" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Refazer</span></button>
+        <button class="btn ic" id="bvar" type="button" aria-expanded="false" title="Ver variações do figurino atual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.7L17 18.5 12 15.5 7 18.5l1.4-5.8L4 9l5.8-.7z"/></svg><span>Variações</span></button>
         <button class="btn giz" id="b360" type="button" aria-pressed="false" title="Ver o croqui em volta">↻ <span>Girar </span>360°</button>
         <button class="btn ic" id="novo" type="button" title="Tirar todas as peças do croqui" aria-label="Croqui em branco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Limpar</span></button>
       </div>
     </div>
+    <div id="vars" hidden><div class="vh"><b>Variações deste figurino</b><span>Toque numa para usar. Dá para desfazer.</span></div><div class="vg" id="vg"></div><div class="vb"><button type="button" class="btn" id="vmais">↻ Outras variações</button><button type="button" class="btn" id="vfecha">Fechar</button></div></div>
     <svg id="fig" viewBox="0 0 460 700" role="img" aria-label="Croqui com o figurino em criação"></svg>
     <div id="v3" hidden>
       <canvas id="v3c" role="img" aria-label="Croqui em 360 graus. Arraste para os lados para girar."></canvas>
@@ -406,6 +432,7 @@ input[type=range]{width:min(100%,320px);accent-color:var(--pin);height:44px}
     <div class="tab" id="tab-pecas">
       <h3>Peças e tecidos</h3>
       <p class="hint">Abra uma categoria, escolha a peça pelo desenho e depois a cor e o tecido. Sobreposições se acumulam. Toque numa peça no croqui para achá-la aqui.</p>
+      <div class="pbusca"><label class="sr" for="pq">Buscar peça</label><input id="pq" type="search" placeholder="Buscar peça: gola, saia, plumas, coroa…" autocomplete="off"><div class="pres" id="pres" aria-live="polite"></div></div>
       <div class="pkh"><button type="button" id="pAbre">Abrir as vestidas</button><button type="button" id="pFecha">Fechar todas</button></div>
       <div id="pecas"></div>
     </div>
@@ -1034,6 +1061,7 @@ function sty(mode,fill){
   if(mode==='sil')return`fill="${INK}" stroke="${INK}" stroke-width="1.3"`;
   if(mode==='lapis')return`fill="none" stroke="#7c819c" stroke-width="1" stroke-linejoin="round"`;
   if(mode==='aguada')return`fill="${fill}" fill-opacity=".72" stroke="none"`;
+  if(mode==='tec')return`fill="#fff" stroke="#1b1b1f" stroke-width="1.6" stroke-linejoin="round"`;
   return`fill="${fill}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"`;
 }
 function body(L,skin,o={}){
@@ -1058,7 +1086,7 @@ function figure(o={},S=st){
     if(cc.t!=='liso'&&(mode==='final'||mode==='aguada')){defs+=patDef(px+'pt-'+id,cc.c,cc.t);fill=`url(#${px}pt-${id})`}
     const fr=gm.fr?` fill-rule="${gm.fr}"`:'';let s='';
     for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){s+=`<path d="${it.d}" ${gm.ns&&(mode==='final'||mode==='aguada')?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`}
-    if(r.d.length&&!o.nodet&&(mode==='final'||mode==='lapis'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':INK}" stroke-width=".9" opacity="${mode==='lapis'?'.85':'.6'}" pointer-events="none"/>`;
+    if(r.d.length&&!o.nodet&&(mode==='final'||mode==='lapis'||mode==='tec'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':mode==='tec'?'#1b1b1f':INK}" stroke-width="${mode==='tec'?1.1:.9}" opacity="${mode==='lapis'?'.85':mode==='tec'?'.95':'.6'}" pointer-events="none"/>`;
     return`<g data-g="${id}"><title>${esc(gm.n)}</title>${s}</g>`};
   if(o.only){const x=o.only==='body'?body(L,skin,{mode}):o.only==='arms'?body(L,skin,{arms:1,mode}):GI[o.only]?g(o.only):'';return`<defs>${defs}</defs>`+x}
   let out='';
@@ -1119,7 +1147,7 @@ let epG='todas';try{epG=localStorage.getItem('alinhavo.grupo')||'todas'}catch(e)
 if(epG!=='todas'&&!GRP.includes(epG))epG='todas';
 function drawEps(){
   const n=g=>EPS.filter(e=>e.g===g).length;
-  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}"><span class="mini all">${EPS.length}</span><span>Todas<small>todas as épocas</small></span></button>`+GRP.map(g=>{const fs=EPS.filter(e=>e.g===g),pick=fs.length<3?fs:[fs[0],fs[Math.floor(fs.length/2)],fs[fs.length-1]];return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}" title="${esc(g)}"><span class="mini">${pick.map(f=>thumb(f,'g-'+f.id+'-')).join('')}</span><span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
+  $('#egrp').innerHTML=`<button type="button" class="all" data-grp="todas" aria-pressed="${epG==='todas'}"><span class="mini all">${EPS.length}</span><span>Todas<small>todas as épocas</small></span></button>`+GRP.map(g=>{const fs=EPS.filter(e=>e.g===g),pick=fs.length<3?fs:[fs[0],fs[Math.floor(fs.length/2)],fs[fs.length-1]];const MB=['#e9ecff','#fbf1c7','#ece6fb','#fbe4ea','#dff1e8','#fde7d6'];return`<button type="button" data-grp="${esc(g)}" aria-pressed="${epG===g}" title="${esc(g)}"><span class="mini" style="--mb:${MB[GRP.indexOf(g)%MB.length]}">${pick.map(f=>thumb(f,'g-'+f.id+'-')).join('')}</span><span>${GSH[g][0]}<small>${GSH[g][1]} · ${n(g)}</small></span></button>`}).join('');
   $('#eql').textContent=epG==='todas'?'Figurinos de todas as épocas':'Figurinos: '+GSH[epG][0]+' · '+GSH[epG][1];
   const show=epG==='todas'?GRP:[epG];
   $('#eps').classList.toggle('one',epG!=='todas');
@@ -1515,6 +1543,32 @@ const LIBPT=[
 $('#libpt').innerHTML=LIBPT.map(([t,a,d,u])=>`<a role="note" style="cursor:default"><em>${u} · mediação de Reuel Gomes</em><b>${t}</b><span>${a}</span><span>${d}</span></a>`).join('');
 $('#lib').innerHTML=LIB.map(([t,a,d,u,href])=>{const inner=`<em>${u}</em><b>${t}</b><span>${a}</span><span>${d}</span>`;return href?`<a href="${href}" target="_blank" rel="noopener">${inner}</a>`:`<a role="note" style="cursor:default">${inner}</a>`}).join('');
 $('#glo').innerHTML=[...G].sort((a,b)=>a.n.localeCompare(b.n,'pt')).map(g=>`<div><b>${esc(g.n)}</b><span>${esc(g.info)}</span></div>`).join('');
+
+/* busca de peças */
+const fold=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function drawBusca(){const q=fold($('#pq').value.trim());const box=$('#pres');if(q.length<2){box.innerHTML='';return}
+  const r=G.filter(g=>fold(g.n+' '+g.info+' '+CATN[g.cat]).includes(q)).slice(0,24);
+  box.innerHTML=r.length?r.map(g=>{const on=g.cat==='sobre'?(st.pecas.sobre||[]).includes(g.id):st.pecas[g.cat]===g.id;return`<button type="button" class="pi" data-pick="${g.cat}|${g.id}" aria-pressed="${on}">${pthumb(g.id,g.cat,'b-'+g.id+'-')}${esc(g.n)}<small>${esc(CATN[g.cat])}</small></button>`}).join(''):'<p>Nenhuma peça com esse nome. Tente outra palavra.</p>'}
+$('#pq').addEventListener('input',drawBusca);
+$('#pres').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const btn=document.querySelector(`#pecas [data-pick="${b.dataset.pick}"]`);const[cat]=b.dataset.pick.split('|');if(!btn){pOpen.add(cat);drawPecas()}const t=document.querySelector(`#pecas [data-pick="${b.dataset.pick}"]`);if(t)t.click();setTimeout(drawBusca,0)});
+/* 3 passos */
+document.querySelectorAll('.passos [data-go]').forEach(b=>b.addEventListener('click',()=>{tab(b.dataset.go);document.querySelector('.ws').scrollIntoView({behavior:'smooth'})}));
+/* variações */
+const VPAL=[['#26318a','#d4a72c','#ffffff','#c23b3b'],['#2e7d4f','#f4d23c','#f2ead8','#5b3f8c'],['#c23b3b','#1b1b1f','#f7f5f0','#d4a72c'],['#5b3f8c','#e5466b','#fbe4ea','#26318a'],['#e07b2b','#2f4f7a','#f2ead8','#2e7d4f'],['#1f2a5c','#9fc3c9','#ffffff','#e5466b'],['#8a5a2b','#e9d8a6','#f7f5f0','#2e7d4f']];
+const TEX=['liso','liso','listras','xadrez','poa','brocado'];
+function variant(seed){const S=JSON.parse(JSON.stringify(st));const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const cats=CATS.map(c=>c[0]).filter(c=>c!=='sobre'&&c!=='pintura'&&S.pecas[c]&&GI[S.pecas[c]]);
+  for(let k=0;k<2&&cats.length;k++){const c=cats.splice(Math.floor(rnd()*cats.length),1)[0];const alt=G.filter(g=>g.cat===c&&g.id!==S.pecas[c]);if(alt.length&&rnd()<.75)S.pecas[c]=alt[Math.floor(rnd()*alt.length)].id}
+  const pal=VPAL[Math.floor(rnd()*VPAL.length)];let i=0;S.cores=S.cores||{};
+  for(const id of activeIds(S)){const old=(S.cores[id]||{}).t||GI[id].t;S.cores[id]={c:pal[i++%pal.length],t:rnd()<.3?TEX[Math.floor(rnd()*TEX.length)]:old}}
+  return S}
+let vSeed=7,vList=[];
+function drawVars(){vList=[0,1,2,3].map(k=>variant(vSeed*31+k*977+1));$('#vg').innerHTML=vList.map((S,k)=>`<button type="button" data-v="${k}" aria-label="Usar a variação ${k+1}"><svg viewBox="0 -10 460 710" aria-hidden="true">${figure({guides:false,px:'v'+k+'-'},{...S,croqui:{...S.croqui,grade:false,centro:false,modo:'final'}})}</svg></button>`).join('')}
+function showVars(on){$('#vars').hidden=!on;$('#bvar').setAttribute('aria-expanded',on);if(on)drawVars()}
+$('#bvar').addEventListener('click',()=>showVars($('#vars').hidden));
+$('#vfecha').addEventListener('click',()=>showVars(false));
+$('#vmais').addEventListener('click',()=>{vSeed++;drawVars()});
+$('#vg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;push();const S=vList[+b.dataset.v];st.pecas=S.pecas;st.cores=S.cores;st.ep=null;all();toast&&toast('Variação aplicada. Use Desfazer para voltar.')});
 
 drawGal();all();try{const a=localStorage.getItem('alinhavo.aba');if(a&&document.getElementById('tab-'+a))tab(a)}catch(e){}
 
