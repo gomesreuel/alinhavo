@@ -148,6 +148,8 @@ textarea{min-height:66px;resize:vertical}
 #mini svg{width:68px;height:104px;display:block}
 #mini span{font:700 11px/1.4 Figtree,sans-serif}
 #mini[hidden]{display:none}
+#tab-prancha .tb{flex-wrap:wrap}
+#tab-prancha .tb .btn{flex:1 1 auto}
 #mini.pulse{animation:pu .5s}
 @keyframes pu{50%{transform:scale(1.08)}}
 @media(min-width:721px){#mini{display:none!important}}
@@ -383,9 +385,10 @@ input[type=range]{width:min(100%,320px);accent-color:var(--pin);height:44px}
 </style>
     <div class="tab" id="tab-prancha">
       <h3>Prancha de figurino</h3>
-      <p class="hint">Reúne croqui, ficha e materiais numa folha para a costura e a direção.</p>
+      <p class="hint">Reúne croqui, ficha e materiais numa folha para a costura e a direção. O PDF traz o croqui completo, uma página para cada peça com as suas escolhas e uma página de referências.</p>
       <div class="tb">
-        <button class="btn pri" id="png" type="button">Gerar imagem da prancha</button>
+        <button class="btn pri" id="pdf" type="button">⤓ Baixar PDF (croqui e peças)</button>
+        <button class="btn" id="png" type="button">Gerar imagem da prancha</button>
         <button class="btn" id="copysvg" type="button">Copiar SVG</button>
       </div>
       <div class="msg" id="msg" aria-live="polite"></div>
@@ -1097,6 +1100,74 @@ function plate(){
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780">${s}</svg>`;
 }
 const msg=t=>{$('#msg').textContent=t};
+/* ---------- PDF: croqui completo + uma página por peça + referências ---------- */
+const CATN=Object.fromEntries(CATS);
+function pieceSheet(id,i,n){
+  const g=GI[id],c=col(id),L=geo(st.croqui),F=st.ficha,tn=Object.fromEntries(TEC),pid='pp-'+id;
+  const T=(x,y,txt,sz,wt,fill,font='Figtree,Arial,sans-serif')=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${sz}" font-weight="${wt}" fill="${fill}">${esc(txt)}</text>`;
+  const vb=vbox(g.cat);let s=`<rect width="1100" height="780" fill="#ffffff"/><rect x="0" y="0" width="1100" height="14" fill="#26318a"/><rect x="0" y="14" width="1100" height="5" fill="#f4d23c"/>`;
+  s+=`<rect x="30" y="50" width="450" height="690" rx="14" fill="#fbfbfe" stroke="#e3e5f2"/>`;
+  s+=`<svg x="40" y="60" width="430" height="670" viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g opacity=".35">${body(L,'#fff',{mode:'lapis'})}${body(L,'#fff',{arms:1,mode:'lapis'})}</g>${figure({only:id,px:pid+'-',novol:1,mode:'final'})}</svg>`;
+  const X=520;let y=70;
+  s+=T(X,y,`Peça ${i} de ${n} · ${CATN[g.cat]||g.cat}`,15,700,'#e5466b');y+=44;
+  for(const l of wrap(g.n,34)){s+=T(X,y,l,32,800,'#151a3c','Fraunces,Georgia,serif');y+=36}
+  y+=4;s+=T(X,y,(F.pers||'Personagem')+(F.esp?' · '+F.esp:''),15,600,'#26318a');y+=34;
+  const d=patDef(pid,c.c,c.t);
+  s+=`<defs>${d||''}</defs><rect x="${X}" y="${y}" width="120" height="90" rx="8" fill="${c.c}" stroke="#151a3c" stroke-width="1"/><rect x="${X+136}" y="${y}" width="120" height="90" rx="8" fill="${d?`url(#${pid})`:c.c}" stroke="#151a3c" stroke-width="1"/>`;
+  s+=T(X,y+112,'Cor: '+c.c.toUpperCase(),14,600,'#151a3c')+T(X+136,y+112,'Tecido: '+(tn[c.t]||c.t),14,600,'#151a3c');
+  s+=`<svg x="${X+290}" y="${y-30}" width="150" height="200" viewBox="0 -10 460 710"><g opacity=".28">${figure({guides:false,mode:'final',px:pid+'-m-',novol:1})}</g>${figure({only:id,px:pid+'-h-',novol:1,mode:'final'})}</svg>`;
+  s+=T(X+300,y+188,'no croqui',12,600,'#585e82');
+  y+=200;s+=T(X,y,'Sobre a peça',15,700,'#151a3c');y+=22;
+  for(const l of wrap(g.info,68)){s+=T(X,y,l,14,400,'#333852');y+=19}
+  y+=14;s+=T(X,y,'Anotações de costura e prova',15,700,'#151a3c');y+=10;
+  while(y<720){y+=30;s+=`<line x1="${X}" x2="1070" y1="${y}" y2="${y}" stroke="#c9cde3"/>`}
+  s+=`<text x="${X}" y="760" font-family="Figtree,Arial,sans-serif" font-size="13" fill="#585e82">${esc((F.fig?'Figurinista: '+F.fig+' · ':'')+'Feito no Alinhavo · gomesreuel.github.io/alinhavo')}</text>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780">${s}</svg>`;
+}
+function refSheet(){
+  const F=st.ficha,e=EPS.find(x=>x.id===st.ep);let y=70;const X=60;
+  const T=(txt,sz,wt,fill,yy,font='Figtree,Arial,sans-serif')=>`<text x="${X}" y="${yy}" font-family="${font}" font-size="${sz}" font-weight="${wt}" fill="${fill}">${esc(txt)}</text>`;
+  let s=`<rect width="1100" height="780" fill="#ffffff"/><rect x="0" y="0" width="1100" height="14" fill="#26318a"/><rect x="0" y="14" width="1100" height="5" fill="#f4d23c"/>`;
+  s+=T('Escolhas e referências',15,700,'#e5466b',y);y+=40;s+=T(F.pers||'Personagem',30,800,'#151a3c',y,'Fraunces,Georgia,serif');y+=34;
+  const para=(lab,txt)=>{if(!txt)return;s+=T(lab,15,700,'#151a3c',y);y+=21;for(const l of wrap(txt,120)){if(y>735)return;s+=T(l,14,400,'#333852',y);y+=19}y+=10};
+  para('Espetáculo',F.esp);para('Época e lugar',F.epoca);para('Condição social / ofício',F.cond);para('O que o figurino conta',F.int);para('Maneira de usar',F.maneira);para('Necessidades de cena',F.nec);
+  if(e){para('Referência de época: '+e.n+' ('+e.p+')',e.nota);if(QV[e.id])para('Quem veste',QV[e.id]);if(e.f.length)para('Fontes',e.f.map(k=>SRC[k]).join('; ')+'.')}
+  else para('Referência de época','Figurino livre, montado peça por peça.');
+  s+=`<text x="${X}" y="760" font-family="Figtree,Arial,sans-serif" font-size="13" fill="#585e82">Alinhavo · criação de figurino · DOI 10.5281/zenodo.25109098</text>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780">${s}</svg>`;
+}
+function svgToJpeg(svg){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=2200;cv.height=1560;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2200,1560);x.drawImage(img,0,0,2200,1560);ok(cv.toDataURL('image/jpeg',.9))}catch(e){no(e)}};img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function makePdf(jpegs){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{offs[n]=len;add(`${n} 0 obj\n`);body();add('\nendobj\n')};
+  const W=842,H=595,N=jpegs.length;add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const kids=[];for(let i=0;i<N;i++)kids.push(`${3+i*3} 0 R`);
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>add(`<< /Type /Pages /Count ${N} /Kids [${kids.join(' ')}] >>`));
+  jpegs.forEach((u,i)=>{const p=3+i*3,im=p+1,ct=p+2,bin=atob(u.split(',')[1]),bytes=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+    obj(p,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(im,()=>{add(`<< /Type /XObject /Subtype /Image /Width 2200 /Height 1560 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);add(bytes);add('\nendstream')});
+    const cs=`q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;obj(ct,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));});
+  const nObj=3+N*3,xref=len;let x=`xref\n0 ${nObj}\n0000000000 65535 f \n`;for(let i=1;i<nObj;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  add(x+`trailer\n<< /Size ${nObj} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+$('#pdf').addEventListener('click',async()=>{
+  const ids=activeIds();const b=$('#pdf');b.disabled=true;
+  try{
+    const sheets=[plate(),...ids.map((id,i)=>pieceSheet(id,i+1,ids.length)),refSheet()],jp=[];
+    for(let i=0;i<sheets.length;i++){msg(`Montando o PDF: página ${i+1} de ${sheets.length}…`);jp.push(await svgToJpeg(sheets[i]))}
+    const blob=makePdf(jp),nm='alinhavo-'+(st.ficha.pers||'figurino').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'.pdf',url=URL.createObjectURL(blob);
+    const site=/github\.io$/.test(location.hostname)||location.hostname==='localhost';
+    $('#out').innerHTML=`<p><b>PDF pronto:</b> ${sheets.length} páginas (croqui completo, ${ids.length} ${ids.length===1?'peça':'peças'} e referências).</p>`+(site?`<div class="dl"><a class="btn pri" href="${url}" download="${nm}">⤓ Salvar o PDF</a>${navigator.canShare?'<button class="btn" type="button" id="shrpdf">Compartilhar</button>':''}</div>`:`<p>Nesta versão dentro do Claude o navegador não deixa baixar arquivos. Abra o app no site para baixar o PDF: <a href="https://gomesreuel.github.io/alinhavo/" target="_blank" rel="noopener">gomesreuel.github.io/alinhavo</a> (o croqui fica guardado no navegador de cada endereço).</p>`);
+    msg('');
+    if(site){const a=$('#out a[download]');try{a.click()}catch(e){}}
+    const sb=$('#shrpdf');if(sb)sb.onclick=async()=>{try{const fl=new File([blob],nm,{type:'application/pdf'});if(navigator.canShare({files:[fl]}))await navigator.share({files:[fl],title:'Pranchas de figurino'});else msg('Este aparelho não compartilha PDF. Use Salvar o PDF.')}catch(e){if(e.name!=='AbortError')msg('Não deu para compartilhar. Use Salvar o PDF.')}};
+  }catch(e){msg('Não foi possível montar o PDF neste navegador.');console.warn(e)}
+  b.disabled=false;
+});
+
 $('#png').addEventListener('click',()=>{
   msg('Gerando…');const svg=plate(),img=new Image();
   img.onload=()=>{try{const cv=document.createElement('canvas');cv.width=2200;cv.height=1560;const x=cv.getContext('2d');x.drawImage(img,0,0,2200,1560);const url=cv.toDataURL('image/png'),nm='prancha-'+(st.ficha.pers||'figurino').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'.png';$('#out').innerHTML=`<img alt="Prancha de figurino" src="${url}">${/github\.io$/.test(location.hostname)?`<div class="dl"><a class="btn pri" href="${url}" download="${nm}">⤓ Baixar PNG</a>${navigator.canShare?'<button class="btn" type="button" id="shr">Compartilhar</button>':''}</div>`:'<p>Para salvar: clique com o botão direito na imagem (ou toque e segure no celular) e escolha salvar imagem. No site do app há botões de baixar e compartilhar.</p>'}`;msg('Prancha pronta.');
