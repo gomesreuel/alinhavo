@@ -427,6 +427,7 @@ input[type=range]{width:min(100%,320px);accent-color:var(--pin);height:44px}
         <label class="chk"><input type="checkbox" id="gGrade"> Grade de cabeças</label>
         <label class="chk"><input type="checkbox" id="gCentro"> Linha central / de equilíbrio</label>
         <label class="chk"><input type="checkbox" id="gVol"> Sombreamento de volume</label>
+        <label class="chk"><input type="checkbox" id="gPose"> Pose de passarela (peso numa perna)</label>
       </div>
     </div>
 
@@ -589,7 +590,18 @@ const Y0=70,FLOOR=680,CX=230,INK='#1b1f3f';
 const TYPES={fem:{S:.85,B:.75,W:.5,P:.86,nk:.21},masc:{S:1.05,B:.9,W:.72,P:.78,nk:.28},neu:{S:.95,B:.82,W:.6,P:.82,nk:.24}};
 const SKINS=['#ecebf3','#f3e0cf','#e0bd9c','#c08d6a','#916146','#5f3e2b'];
 
-const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+/* pose: deformação contínua do desenho inteiro (corpo e peças juntos) */
+let POSE=null;
+const f=p=>{const q=POSE?POSE(p):p;return q[0].toFixed(1)+','+q[1].toFixed(1)};
+const sstep=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
+function poseFn(L,amt){const{cx,h,y}=L,a=amt;const sx=.26*h*a,ts=.055*a,th=-.095*a;
+  return p=>{const[x,yy]=p;const u=x-cx;
+    if(yy<=y.hip){const tw=sstep(y.ub,y.hip,yy),tilt=yy<y.neck?ts*.4*sstep(y.chin,y.neck,yy):ts*(1-tw)+th*tw;const dx=sx*sstep(y.sh,y.hip,yy);return[x+dx,yy+u*tilt]}
+    const t=Math.min(1,(yy-y.hip)/(y.ankle-y.hip));
+    const sup=[sx+(-.2*h*a-sx)*t,u*th*(1-t)];
+    const fre=[sx+(-.06*h*a-sx)*t+.16*h*a*Math.sin(Math.PI*Math.min(1,t*1.05)),u*th*(1-t)-.04*h*a*t];
+    const w=sstep(-.3*h,.3*h,u);return[x+fre[0]+(sup[0]-fre[0])*w,yy+fre[1]+(sup[1]-fre[1])*w]}}
+function withPose(L,c,fn){const old=POSE;POSE=c&&c.pose!==false?poseFn(L,1):null;try{return fn()}finally{POSE=old}}
 function cr(p){let s='';for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;s+=` C${f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${f([c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6])} ${f(c)}`}return s}
 function geo(c){
   const n=+c.n,h=(FLOOR-Y0)/n,k=c.larg/100,t=TYPES[c.corpo]||TYPES.fem,cx=CX;
@@ -610,8 +622,8 @@ function shape(L,side,o={}){
 }
 const both=(L,fn)=>[fn(p=>p),fn(p=>mir(L,p))];
 function two(L,outer,inner,close){return both(L,m=>{const o=outer.map(m),i=inner.map(m);return 'M'+f(o[0])+cr(o)+' L'+f(i[0])+cr(i)+(close?' L'+f(m(close)):'')+' Z'})}
-const dot=(x,y,r)=>`M${(x-r).toFixed(1)},${y.toFixed(1)} a${r},${r} 0 1 0 ${2*r},0 a${r},${r} 0 1 0 ${-2*r},0 Z`;
-const ell=(x,y,rx,ry)=>`M${(x-rx).toFixed(1)},${y.toFixed(1)} a${rx.toFixed(1)},${ry.toFixed(1)} 0 1 0 ${(2*rx).toFixed(1)},0 a${rx.toFixed(1)},${ry.toFixed(1)} 0 1 0 ${(-2*rx).toFixed(1)},0 Z`;
+const dot=(x,y,r)=>{if(POSE){[x,y]=POSE([x,y])}return`M${(x-r).toFixed(1)},${y.toFixed(1)} a${r},${r} 0 1 0 ${2*r},0 a${r},${r} 0 1 0 ${-2*r},0 Z`};
+const ell=(x,y,rx,ry)=>{if(POSE){[x,y]=POSE([x,y])}return`M${(x-rx).toFixed(1)},${y.toFixed(1)} a${rx.toFixed(1)},${ry.toFixed(1)} 0 1 0 ${(2*rx).toFixed(1)},0 a${rx.toFixed(1)},${ry.toFixed(1)} 0 1 0 ${(-2*rx).toFixed(1)},0 Z`};
 const ln=(a,b)=>`M${f(a)} L${f(b)}`;
 const qd=(a,c,b)=>`M${f(a)} Q${f(c)} ${f(b)}`;
 function folds(L,offs,y1,y2,sp=1.3){return offs.map(o=>qd([L.cx+o*L.h,y1],[L.cx+o*L.h*1.15,(y1+y2)/2],[L.cx+o*L.h*sp,y2]))}
@@ -1271,9 +1283,10 @@ function shade(hex,k){const n=parseInt((hex||'#888').replace('#','').padEnd(6,'0
 function iluShade(d,px,base){const id=px+'k'+(iluN++),dk=/^#/.test(base||'')?shade(base,-.45):'#2a2335';
   return`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})" pointer-events="none"><path d="${d}" fill="none" stroke="${dk}" stroke-opacity=".32" stroke-width="9" transform="translate(4.5 3)" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${dk}" stroke-opacity=".22" stroke-width="3.5" transform="translate(2 1.2)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" transform="translate(-3 -2.5)"/></g>`}
 function face(L,skin){const{cx,h}=L,Y=Y0,c=Y+.5*h,lc='#2a2335',lip=shade(skin,-.35);
-  const eye=sd=>{const x=cx+sd*.15*h,yy=c-.02*h;return`<path d="M${f([x-.09*h,yy])} Q${f([x,yy-.06*h])} ${f([x+.09*h,yy])}" fill="none" stroke="${lc}" stroke-width="1.3" stroke-linecap="round"/><path d="M${f([x-.07*h,yy+.005*h])} Q${f([x,yy+.035*h])} ${f([x+.07*h,yy+.005*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><circle cx="${(x+sd*.005*h).toFixed(1)}" cy="${(yy+.002*h).toFixed(1)}" r="${(.028*h).toFixed(2)}" fill="${lc}"/><path d="M${f([x-.1*h,yy-.09*h])} Q${f([x,yy-.14*h])} ${f([x+.1*h,yy-.1*h])}" fill="none" stroke="${lc}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`};
-  return`<g pointer-events="none">${eye(-1)}${eye(1)}<path d="M${f([cx+.01*h,c+.02*h])} Q${f([cx+.05*h,c+.16*h])} ${f([cx-.02*h,c+.18*h])}" fill="none" stroke="${lc}" stroke-width=".8" opacity=".55" stroke-linecap="round"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx-.04*h,c+.24*h])} ${f([cx,c+.26*h])} Q${f([cx+.04*h,c+.24*h])} ${f([cx+.1*h,c+.27*h])} Q${f([cx,c+.34*h])} ${f([cx-.1*h,c+.27*h])} Z" fill="${lip}" opacity=".85"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx,c+.29*h])} ${f([cx+.1*h,c+.27*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><ellipse cx="${(cx-.2*h).toFixed(1)}" cy="${(c+.17*h).toFixed(1)}" rx="${(.07*h).toFixed(1)}" ry="${(.04*h).toFixed(1)}" fill="#e5466b" opacity=".12"/><ellipse cx="${(cx+.2*h).toFixed(1)}" cy="${(c+.17*h).toFixed(1)}" rx="${(.07*h).toFixed(1)}" ry="${(.04*h).toFixed(1)}" fill="#e5466b" opacity=".12"/></g>`}
-function figure(o={},S=st){
+  const eye=sd=>{const x=cx+sd*.15*h,yy=c-.02*h;return`<path d="M${f([x-.09*h,yy])} Q${f([x,yy-.06*h])} ${f([x+.09*h,yy])}" fill="none" stroke="${lc}" stroke-width="1.3" stroke-linecap="round"/><path d="M${f([x-.07*h,yy+.005*h])} Q${f([x,yy+.035*h])} ${f([x+.07*h,yy+.005*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><path d="${dot(x+sd*.005*h,yy+.002*h,.028*h)}" fill="${lc}"/><path d="M${f([x-.1*h,yy-.09*h])} Q${f([x,yy-.14*h])} ${f([x+.1*h,yy-.1*h])}" fill="none" stroke="${lc}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`};
+  return`<g pointer-events="none">${eye(-1)}${eye(1)}<path d="M${f([cx+.01*h,c+.02*h])} Q${f([cx+.05*h,c+.16*h])} ${f([cx-.02*h,c+.18*h])}" fill="none" stroke="${lc}" stroke-width=".8" opacity=".55" stroke-linecap="round"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx-.04*h,c+.24*h])} ${f([cx,c+.26*h])} Q${f([cx+.04*h,c+.24*h])} ${f([cx+.1*h,c+.27*h])} Q${f([cx,c+.34*h])} ${f([cx-.1*h,c+.27*h])} Z" fill="${lip}" opacity=".85"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx,c+.29*h])} ${f([cx+.1*h,c+.27*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><path d="${ell(cx-.2*h,c+.17*h,.07*h,.04*h)}" fill="#e5466b" opacity=".12"/><path d="${ell(cx+.2*h,c+.17*h,.07*h,.04*h)}" fill="#e5466b" opacity=".12"/></g>`}
+function figure(o={},S=st){return withPose(geo(S.croqui),S.croqui,()=>figure0(o,S))}
+function figure0(o={},S=st){
   const c=S.croqui,L=geo(c),skin=SKINS[c.pele]||SKINS[0],mode=o.mode||c.modo||'ilu',px=o.px||'';iluN=0;const colr=mode==='final'||mode==='aguada'||mode==='ilu';
   const ids=activeIds(S).sort((a,b)=>GI[a].z-GI[b].z);
   const vol=!o.novol&&c.vol&&(mode==='final'||mode==='aguada'||mode==='ilu');
@@ -1323,7 +1336,7 @@ const CROP={cabelo:[-.9,'sh',.25,140],cabeca:[-1.2,'neck',.25,170],gola:['chin',
 function vbox(cat){const L=geo(st.croqui),c=CROP[cat];if(!c)return'0 -10 460 710';let y1,y2,w;
   if(c.length===4){y1=Y0+c[0]*L.h;y2=L.y[c[1]]+c[2]*L.h;w=c[3]}else{y1=L.y[c[0]]+c[1]*L.h;y2=(c[2]==='floor'?FLOOR:L.y[c[2]])+c[3]*L.h;w=c[4]}
   const H=y2-y1,W=Math.max(w,H*.78);return`${(CX-W/2).toFixed(0)} ${y1.toFixed(0)} ${W.toFixed(0)} ${H.toFixed(0)}`}
-function pthumb(id,cat,px){const L=geo(st.croqui);return`<svg viewBox="${vbox(cat)}" aria-hidden="true"><g opacity=".5">${body(L,'#fff',{mode:'lapis'})}${body(L,'#fff',{arms:1,mode:'lapis'})}</g>${id?figure({only:id,px,novol:1,mode:'final'}):''}</svg>`}
+function pthumb(id,cat,px){const L=geo(st.croqui);return`<svg viewBox="${vbox(cat)}" aria-hidden="true"><g opacity=".5">${withPose(L,st.croqui,()=>body(L,'#fff',{mode:'lapis'})+body(L,'#fff',{arms:1,mode:'lapis'}))}</g>${id?figure({only:id,px,novol:1,mode:'final'}):''}</svg>`}
 function tecIcon(id,t){const c=col(id).c,pid='ti-'+id+'-'+t;const d=patDef(pid,c,t);return`<svg viewBox="0 0 36 36" aria-hidden="true">${d?`<defs>${d}</defs>`:''}<rect width="36" height="36" fill="${d?`url(#${pid})`:c}"/></svg>`}
 function optBlock(id){const c=col(id),cl=c.c.toLowerCase(),inPal=PAL.includes(cl);
   return`<div class="opt" id="row-${id}"><b>${esc(GI[id].n)}: cor e tecido</b><div class="sws" role="group" aria-label="Cor de ${esc(GI[id].n)}">${PAL.map(h=>`<button type="button" class="sw0" data-col="${id}|${h}" style="background:${h}" aria-label="Cor ${h}" aria-pressed="${h===cl}"></button>`).join('')}<label class="swc${inPal?'':' on'}" title="Outra cor"><input type="color" data-c="${id}" value="${c.c}" aria-label="Outra cor para ${esc(GI[id].n)}"></label></div>
@@ -1400,7 +1413,7 @@ function drawCroqui(){
   document.querySelectorAll('#segC button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c.corpo));
   $('#larg').value=c.larg;$('#largV').textContent=c.larg+'%';
   $('#skins').innerHTML=SKINS.map((s,i)=>`<button type="button" class="skin" data-sk="${i}" style="background:${s}" aria-label="Tom ${i+1}" aria-pressed="${i===c.pele}"></button>`).join('');
-  $('#gGrade').checked=c.grade;$('#gCentro').checked=c.centro;$('#gVol').checked=c.vol;
+  $('#gGrade').checked=c.grade;$('#gCentro').checked=c.centro;$('#gVol').checked=c.vol;$('#gPose').checked=c.pose!==false;
   $('#modo').value=c.modo||'ilu';
 }
 function drawFicha(){document.querySelectorAll('#ficha [data-k]').forEach(i=>i.value=st.ficha[i.dataset.k]||'')}
@@ -1440,7 +1453,7 @@ $('#larg').addEventListener('pointerdown',push);
 $('#larg').addEventListener('change',drawEps);
 $('#larg').addEventListener('input',e=>{st.croqui.larg=+e.target.value;$('#largV').textContent=st.croqui.larg+'%';drawFig()});
 $('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;push();st.croqui.pele=+b.dataset.sk;drawCroqui();drawEps();drawFig()});
-[['gGrade','grade'],['gCentro','centro'],['gVol','vol']].forEach(([i,k])=>$('#'+i).addEventListener('change',e=>{push();st.croqui[k]=e.target.checked;drawFig()}));
+[['gGrade','grade'],['gCentro','centro'],['gVol','vol'],['gPose','pose']].forEach(([i,k])=>$('#'+i).addEventListener('change',e=>{push();st.croqui[k]=e.target.checked;drawFig()}));
 
 /* peças */
 const P_=$('#pecas');
