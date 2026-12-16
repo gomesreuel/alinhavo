@@ -1,5 +1,5 @@
 // Alinhavo — funcionamento offline
-const CACHE = 'alinhavo-v30';
+const CACHE = 'alinhavo-v31';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'vendor/three.min.js', 'marca/alinhavo-logotipo-negativo.svg'];
 
 self.addEventListener('install', e => {
