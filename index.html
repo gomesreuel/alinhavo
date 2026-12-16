@@ -264,7 +264,7 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
       <div class="cap" id="cap"></div>
       <div class="tb">
         <label class="sr" for="modo">Etapa do desenho</label>
-        <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option><option value="tec">Desenho técnico</option></select>
+        <select id="modo" class="btn msel" aria-label="Etapa do desenho"><option value="sil">Silhueta</option><option value="lapis">Lápis</option><option value="aguada">Aguada</option><option value="final">Acabado</option><option value="ilu">Ilustração</option><option value="tec">Desenho técnico</option></select>
         <button class="btn ic" id="undo" type="button" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Desfazer</span></button>
         <button class="btn ic" id="redo" type="button" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Refazer</span></button>
         <button class="btn ic" id="bvar" type="button" aria-expanded="false" title="Ver variações do figurino atual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.7L17 18.5 12 15.5 7 18.5l1.4-5.8L4 9l5.8-.7z"/></svg><span>Variações</span></button>
@@ -1245,6 +1245,7 @@ function sty(mode,fill){
   if(mode==='lapis')return`fill="none" stroke="#7c819c" stroke-width="1" stroke-linejoin="round"`;
   if(mode==='aguada')return`fill="${fill}" fill-opacity=".72" stroke="none"`;
   if(mode==='tec')return`fill="#fff" stroke="#1b1b1f" stroke-width="1.6" stroke-linejoin="round"`;
+  if(mode==='ilu')return`fill="${fill}" stroke="#2a2335" stroke-width="1.15" stroke-opacity=".85" stroke-linejoin="round" stroke-linecap="round"`;
   return`fill="${fill}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"`;
 }
 function body(L,skin,o={}){
@@ -1257,27 +1258,48 @@ function body(L,skin,o={}){
   const side=[[cx-S,y.sh],[cx-B-.02*h,y.sh+.5*h],[cx-B,y.bust],[cx-W,y.waist],[cx-P,y.hip],[cx-P*.88,y.crotch]];
   const R=side.map(p=>mir(L,p)).reverse();
   const torso='M'+f([cx-nk,y.neck])+' L'+f(side[0])+cr(side)+' L'+f([cx,y.crotch+.12*h])+' L'+f(R[0])+cr(R)+' L'+f([cx+nk,y.neck])+' Z';
-  if(o.arms)return [...arms,...hands].map(d=>`<path d="${d}" ${a}/>`).join('');
-  return [...legs,...feet].map(d=>`<path d="${d}" ${a}/>`).join('')+`<path d="${torso}" ${a}/><rect x="${(cx-nk).toFixed(1)}" y="${(y.chin-.15*h).toFixed(1)}" width="${(2*nk).toFixed(1)}" height="${(y.neck-y.chin+.25*h).toFixed(1)}" ${a}/><path d="${ell(cx,Y0+.5*h,.36*h,.5*h)}" ${a}/>`;
+  const sh=o.mode==='ilu'?(d=>iluShade(d,o.px||'',skin)):(()=>'');
+  if(o.arms)return [...arms,...hands].map(d=>`<path d="${d}" ${a}/>`+sh(d)).join('');
+  const neckR='M'+f([cx-nk,y.chin-.15*h])+' L'+f([cx+nk,y.chin-.15*h])+' L'+f([cx+nk,y.neck+.1*h])+' L'+f([cx-nk,y.neck+.1*h])+' Z',head=ell(cx,Y0+.5*h,.36*h,.5*h);
+  let out=[...legs,...feet].map(d=>`<path d="${d}" ${a}/>`+sh(d)).join('')+`<path d="${torso}" ${a}/>`+sh(torso)+`<path d="${neckR}" ${a}/>`+sh(neckR)+`<path d="${head}" ${a}/>`+sh(head);
+  if(o.mode==='ilu')out+=face(L,skin);
+  return out;
 }
+/* ---------- traço de ilustração: sombra de marcador, luz e rosto ---------- */
+let iluN=0;
+function shade(hex,k){const n=parseInt((hex||'#888').replace('#','').padEnd(6,'0').slice(0,6),16);let r=n>>16,g=n>>8&255,b=n&255;const t=k<0?0:255,a=Math.abs(k);r=Math.round(r+(t-r)*a);g=Math.round(g+(t-g)*a);b=Math.round(b+(t-b)*a);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function iluShade(d,px,base){const id=px+'k'+(iluN++),dk=/^#/.test(base||'')?shade(base,-.45):'#2a2335';
+  return`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})" pointer-events="none"><path d="${d}" fill="none" stroke="${dk}" stroke-opacity=".32" stroke-width="9" transform="translate(4.5 3)" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${dk}" stroke-opacity=".22" stroke-width="3.5" transform="translate(2 1.2)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5" transform="translate(-3 -2.5)"/></g>`}
+function face(L,skin){const{cx,h}=L,Y=Y0,c=Y+.5*h,lc='#2a2335',lip=shade(skin,-.35);
+  const eye=sd=>{const x=cx+sd*.15*h,yy=c-.02*h;return`<path d="M${f([x-.09*h,yy])} Q${f([x,yy-.06*h])} ${f([x+.09*h,yy])}" fill="none" stroke="${lc}" stroke-width="1.3" stroke-linecap="round"/><path d="M${f([x-.07*h,yy+.005*h])} Q${f([x,yy+.035*h])} ${f([x+.07*h,yy+.005*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><circle cx="${(x+sd*.005*h).toFixed(1)}" cy="${(yy+.002*h).toFixed(1)}" r="${(.028*h).toFixed(2)}" fill="${lc}"/><path d="M${f([x-.1*h,yy-.09*h])} Q${f([x,yy-.14*h])} ${f([x+.1*h,yy-.1*h])}" fill="none" stroke="${lc}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`};
+  return`<g pointer-events="none">${eye(-1)}${eye(1)}<path d="M${f([cx+.01*h,c+.02*h])} Q${f([cx+.05*h,c+.16*h])} ${f([cx-.02*h,c+.18*h])}" fill="none" stroke="${lc}" stroke-width=".8" opacity=".55" stroke-linecap="round"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx-.04*h,c+.24*h])} ${f([cx,c+.26*h])} Q${f([cx+.04*h,c+.24*h])} ${f([cx+.1*h,c+.27*h])} Q${f([cx,c+.34*h])} ${f([cx-.1*h,c+.27*h])} Z" fill="${lip}" opacity=".85"/><path d="M${f([cx-.1*h,c+.27*h])} Q${f([cx,c+.29*h])} ${f([cx+.1*h,c+.27*h])}" fill="none" stroke="${lc}" stroke-width=".6" opacity=".6"/><ellipse cx="${(cx-.2*h).toFixed(1)}" cy="${(c+.17*h).toFixed(1)}" rx="${(.07*h).toFixed(1)}" ry="${(.04*h).toFixed(1)}" fill="#e5466b" opacity=".12"/><ellipse cx="${(cx+.2*h).toFixed(1)}" cy="${(c+.17*h).toFixed(1)}" rx="${(.07*h).toFixed(1)}" ry="${(.04*h).toFixed(1)}" fill="#e5466b" opacity=".12"/></g>`}
 function figure(o={},S=st){
-  const c=S.croqui,L=geo(c),skin=SKINS[c.pele]||SKINS[0],mode=o.mode||c.modo||'final',px=o.px||'';
+  const c=S.croqui,L=geo(c),skin=SKINS[c.pele]||SKINS[0],mode=o.mode||c.modo||'ilu',px=o.px||'';iluN=0;const colr=mode==='final'||mode==='aguada'||mode==='ilu';
   const ids=activeIds(S).sort((a,b)=>GI[a].z-GI[b].z);
-  const vol=!o.novol&&c.vol&&(mode==='final'||mode==='aguada');
+  const vol=!o.novol&&c.vol&&(mode==='final'||mode==='aguada'||mode==='ilu');
   let defs=`<linearGradient id="${px}vol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>`;
   const g=id=>{const gm=GI[id],cc=col(id,S),r=gm.draw(L);let fill=cc.c;
-    if(cc.t!=='liso'&&(mode==='final'||mode==='aguada')){defs+=patDef(px+'pt-'+id,cc.c,cc.t);fill=`url(#${px}pt-${id})`}
+    if(cc.t!=='liso'&&colr){defs+=patDef(px+'pt-'+id,cc.c,cc.t);fill=`url(#${px}pt-${id})`}
     const fr=gm.fr?` fill-rule="${gm.fr}"`:'';let s='';
-    for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){s+=`<path d="${it.d}" ${gm.ns&&(mode==='final'||mode==='aguada')?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`}
+    for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){s+=`<path d="${it.d}" ${gm.ns&&colr?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`;if(mode==='ilu'&&!gm.ns&&!gm.fr)s+=iluShade(it.d,px,it.c&&it.c!=='none'?it.c:cc.c)}
+    if(r.d.length&&!o.nodet&&mode==='ilu')s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${shade(cc.c,-.5)}" stroke-width="3.2" stroke-opacity=".22" stroke-linecap="round" pointer-events="none"/><path d="${r.d.join(' ')}" fill="none" stroke="#2a2335" stroke-width=".8" opacity=".55" stroke-linecap="round" pointer-events="none"/>`;
     if(r.d.length&&!o.nodet&&(mode==='final'||mode==='lapis'||mode==='tec'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':mode==='tec'?'#1b1b1f':INK}" stroke-width="${mode==='tec'?1.1:.9}" opacity="${mode==='lapis'?'.85':mode==='tec'?'.95':'.6'}" pointer-events="none"/>`;
     return`<g data-g="${id}"><title>${esc(gm.n)}</title>${s}</g>`};
-  if(o.only){const x=o.only==='body'?body(L,skin,{mode}):o.only==='arms'?body(L,skin,{arms:1,mode}):GI[o.only]?g(o.only):'';return`<defs>${defs}</defs>`+x}
+  if(o.only){const x=o.only==='body'?body(L,skin,{mode,px}):o.only==='arms'?body(L,skin,{arms:1,mode,px}):GI[o.only]?g(o.only):'';return`<defs>${defs}</defs>`+x}
   let out='';
   for(const id of ids)if(GI[id].z<5)out+=g(id);
-  out+=body(L,skin,{mode});
+  out+=body(L,skin,{mode,px});
   for(const id of ids)if(GI[id].z>=5&&GI[id].z<=22)out+=g(id);
-  out+=body(L,skin,{arms:1,mode});
+  out+=body(L,skin,{arms:1,mode,px});
   for(const id of ids)if(GI[id].z>22)out+=g(id);
+  if(mode==='ilu'){
+    const lum=x=>{const n=parseInt(x.slice(1,7),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};const big=['inteiro','saia','sobre','corpo','pernas'];const main=(ids.filter(i=>big.includes(GI[i].cat)).map(i=>col(i,S).c).concat(ids.map(i=>col(i,S).c)).find(x=>/^#[0-9a-f]{6}/i.test(x||'')&&lum(x)>.22&&lum(x)<.86)||'#9fa8da');
+    const fx=!px||px==='pdf-';
+    defs+=`<filter id="${px}hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .2  .22 0 0 0 -.06" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gi"/><feMerge><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge></filter><filter id="${px}wash" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="B"/><feGaussianBlur stdDeviation="2"/></filter>`;
+    const wash=`<g pointer-events="none" filter="url(#${px}wash)"><ellipse cx="${(L.cx+.25*L.h).toFixed(1)}" cy="${(L.y.waist+.4*L.h).toFixed(1)}" rx="${(2.1*L.h).toFixed(1)}" ry="${(4.1*L.h).toFixed(1)}" fill="${main}" opacity=".13"/><ellipse cx="${(L.cx-.6*L.h).toFixed(1)}" cy="${(L.y.bust).toFixed(1)}" rx="${(1.1*L.h).toFixed(1)}" ry="${(1.6*L.h).toFixed(1)}" fill="${shade(main,.4)}" opacity=".12"/></g>`;
+    const ground=`<ellipse cx="${L.cx.toFixed(1)}" cy="${(FLOOR+2).toFixed(1)}" rx="${(1.25*L.h).toFixed(1)}" ry="${(.16*L.h).toFixed(1)}" fill="#2a2335" opacity=".14" pointer-events="none"/>`;
+    out=wash+ground+(fx?`<g filter="url(#${px}hand)">${out}</g>`:out);
+  }
   let gd='';
   if(o.guides!==false){
     if(c.grade){for(let i=0;i<=L.n;i++){const yy=Y0+i*L.h;gd+=`<line x1="22" x2="438" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#26318a" stroke-opacity=".25" stroke-dasharray="3 4"/>`;if(i<L.n)gd+=`<text x="10" y="${(yy+L.h/2+4).toFixed(1)}" font-size="12" font-family="Figtree,sans-serif" fill="#26318a" fill-opacity=".7" text-anchor="middle">${i+1}</text>`}
@@ -1323,7 +1345,7 @@ function drawPecas(){
   }).join('');
   document.querySelectorAll('#pecas .strip').forEach(x=>{if(keep[x.dataset.k]!=null)x.scrollLeft=keep[x.dataset.k];else{const p=x.querySelector('[aria-pressed=true]');if(p)x.scrollLeft=p.offsetLeft-x.offsetLeft-8}});
 }
-function epState(e){const S={croqui:{...st.croqui,corpo:e.cp||st.croqui.corpo,grade:false,centro:false,modo:'final'},pecas:{sobre:[],...JSON.parse(JSON.stringify(e.pec))},cores:{}};for(const[k,v]of Object.entries(e.cor))S.cores[k]={c:v[0],t:v[1]};return S}
+function epState(e){const S={croqui:{...st.croqui,corpo:e.cp||st.croqui.corpo,grade:false,centro:false,modo:'ilu'},pecas:{sobre:[],...JSON.parse(JSON.stringify(e.pec))},cores:{}};for(const[k,v]of Object.entries(e.cor))S.cores[k]={c:v[0],t:v[1]};return S}
 const thumb=(e,px)=>`<svg viewBox="0 -10 460 710" aria-hidden="true">${figure({guides:false,px},epState(e))}</svg>`;
 const GSH={'Antiguidade a 1700':['Até 1700','Grécia ao barroco'],'1701 a 1800':['1701–1800','Século XVIII'],'1801 a 1900':['1801–1900','Século XIX'],'1901 a 1925':['1901–1925','Belle Époque e anos 20'],'Brasil popular':['Brasil popular','Roça e sertão'],'Alagoas: ciclo natalino':['Alagoas','Natal'],'Alagoas: danças, devoções e cortejos':['Alagoas','Danças e cortejos'],'Manifestações de Pernambuco':['Pernambuco','Maracatu, frevo, boi, ursos, mascarados'],'Carnaval: escolas de samba':['Carnaval','Escolas de samba'],'Povos originários da América Latina':['América Latina','Povos originários'],'Matrizes africanas: África e diáspora':['África e diáspora','Trajes e tecidos'],'Pernambuco: maracatu rural':['Maracatu rural','Baque solto, Mata Norte'],'Pernambuco: cavalo-marinho':['Cavalo-marinho','Figuras e galantes'],'Pernambuco: Baile do Menino Deus':['Baile do Menino Deus','Auto de Natal do Recife'],'Povos originários (registros históricos)':['Povos originários','Registros históricos'],'Orixás no candomblé (Bahia, registros históricos)':['Orixás','Roupa e insígnias'],'Povos africanos e afro-brasileiros':['Africanos e afro-brasileiros','Bahia, iorubás, axântis']};
 const MAN={axanti:'África Ocidental',ioruba_h:'África Ocidental',ioruba_m:'África Ocidental',kente_gana:'África Ocidental',ioruba_gele:'África Ocidental',bubu_senegal:'África Ocidental',bogolan_mali:'África Ocidental',tuaregue:'Saara e Sahel',masai_homem:'África Oriental e Austral',masai_mulher:'África Oriental e Austral',kanga:'África Oriental e Austral',herero:'África Oriental e Austral',male:'Diáspora no Brasil',baiana:'Diáspora no Brasil',negra_tabuleiro:'Diáspora no Brasil',rei_congo:'Diáspora no Brasil',rainha_conga:'Diáspora no Brasil',baiana_acaraje:'Diáspora no Brasil',boa_morte:'Diáspora no Brasil',chola_pacena:'Aimarás (Bolívia)',quechua_homem:'Quéchuas (Peru)',quechua_mulher:'Quéchuas (Peru)',wayuu_mulher:'Wayuu',wayuu_homem:'Wayuu',shipibo_mulher:'Shipibo-Konibo',shipibo_homem:'Shipibo-Konibo',inca_nobre:'Incas (Andes)',inca_mulher:'Incas (Andes)',mexica_homem:'Mexicas',mexica_mulher:'Mexicas',maia_mulher:'Maias da Guatemala',maia_homem:'Maias da Guatemala',mapuche_mulher:'Mapuche',mapuche_homem:'Mapuche',guna_mulher:'Guna',pastora_encarnado:'Pastoril',pastora_azul:'Pastoril',diana:'Pastoril',borboleta:'Pastoril',velho_pastoril:'Pastoril',anjo_gabriel:'Presépio',lusbel:'Presépio',cantadeira:'Reisado',mestra_reisado:'Reisado',reisado_figurante:'Reisado',vaqueiro_reis:'Reisado',mateus:'Reisado',guerreiro_mestre:'Guerreiro',guerreiro_rainha:'Guerreiro',indio_peri:'Guerreiro',almirante:'Chegança e Fandango',maruja:'Chegança e Fandango',marujo:'Chegança e Fandango',oficial:'Chegança e Fandango',rei_mouro:'Chegança e Fandango',catirina:'Bumba-meu-boi',toiara:'Bumba-meu-boi',pai_francisco:'Bumba-meu-boi',negra_costa:'Negra da Costa',pai_velho_negra:'Negra da Costa',rei_quilombo:'Quilombo',rainha_quilombo:'Quilombo',quilombola:'Quilombo',caboclo_quilombo:'Quilombo',sambista_matuto:'Samba-de-Matuto',taieira:'Taieira',baiana_folguedo:'Baianas',mestra_baianas:'Baianas',coquista:'Coco',coquista_homem:'Coco',quadrilha_dama:'Quadrilha',quadrilha_matuto:'Quadrilha',guarda_maracatu:'Maracatu de Alagoas',mane_rosario:'Mané do Rosário',bando_tapera:'Bando da Tapera',sao_goncalo_m:'Dança de São Gonçalo',sao_goncalo_h:'Dança de São Gonçalo',caboclinha_al:'Caboclinho de Alagoas',pai_velho_cab:'Caboclinho de Alagoas',cambinda:'Cambindas',mestra_cambinda:'Cambindas',
@@ -1379,7 +1401,7 @@ function drawCroqui(){
   $('#larg').value=c.larg;$('#largV').textContent=c.larg+'%';
   $('#skins').innerHTML=SKINS.map((s,i)=>`<button type="button" class="skin" data-sk="${i}" style="background:${s}" aria-label="Tom ${i+1}" aria-pressed="${i===c.pele}"></button>`).join('');
   $('#gGrade').checked=c.grade;$('#gCentro').checked=c.centro;$('#gVol').checked=c.vol;
-  $('#modo').value=c.modo||'final';
+  $('#modo').value=c.modo||'ilu';
 }
 function drawFicha(){document.querySelectorAll('#ficha [data-k]').forEach(i=>i.value=st.ficha[i.dataset.k]||'')}
 function all(){drawFicha();drawEps();drawCroqui();drawPecas();drawFig()}
