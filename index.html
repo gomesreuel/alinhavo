@@ -601,7 +601,7 @@ function poseFn(L,amt){const{cx,h,y}=L,a=amt;const sx=.26*h*a,ts=.055*a,th=-.095
     const sup=[sx+(-.2*h*a-sx)*t,u*th*(1-t)];
     const fre=[sx+(-.06*h*a-sx)*t+.16*h*a*Math.sin(Math.PI*Math.min(1,t*1.05)),u*th*(1-t)-.04*h*a*t];
     const w=sstep(-.3*h,.3*h,u);return[x+fre[0]+(sup[0]-fre[0])*w,yy+fre[1]+(sup[1]-fre[1])*w]}}
-function withPose(L,c,fn){const old=POSE;POSE=c&&c.pose!==false?poseFn(L,1):null;try{return fn()}finally{POSE=old}}
+function withPose(L,c,fn){const old=POSE;POSE=c&&c.pose===true?poseFn(L,1):null;try{return fn()}finally{POSE=old}}
 function cr(p){let s='';for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;s+=` C${f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${f([c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6])} ${f(c)}`}return s}
 function geo(c){
   const n=+c.n,h=(FLOOR-Y0)/n,k=c.larg/100,t=TYPES[c.corpo]||TYPES.fem,cx=CX;
@@ -1413,7 +1413,7 @@ function drawCroqui(){
   document.querySelectorAll('#segC button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c.corpo));
   $('#larg').value=c.larg;$('#largV').textContent=c.larg+'%';
   $('#skins').innerHTML=SKINS.map((s,i)=>`<button type="button" class="skin" data-sk="${i}" style="background:${s}" aria-label="Tom ${i+1}" aria-pressed="${i===c.pele}"></button>`).join('');
-  $('#gGrade').checked=c.grade;$('#gCentro').checked=c.centro;$('#gVol').checked=c.vol;$('#gPose').checked=c.pose!==false;
+  $('#gGrade').checked=c.grade;$('#gCentro').checked=c.centro;$('#gVol').checked=c.vol;$('#gPose').checked=c.pose===true;
   $('#modo').value=c.modo||'ilu';
 }
 function drawFicha(){document.querySelectorAll('#ficha [data-k]').forEach(i=>i.value=st.ficha[i.dataset.k]||'')}
