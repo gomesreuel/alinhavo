@@ -29,6 +29,36 @@ No celular, as abas ficam numa barra fixa embaixo da tela e um espelho do croqui
 - O app lembra a aba e as categorias abertas da última visita.
 
 
+
+### Sergipe (Kizomba dos Saberes)
+
+A nova região **Sergipe** tem 21 figurinos em 12 manifestações:
+- Parafusos (Lagarto)
+- Lambe-sujo e Caboclinhos (Laranjeiras)
+- Taieiras: Taieira, Lacraia e Rainha
+- Cacumbi: mestre e dançador
+- Chegança ou Mourama: almirante cristão e rei mouro
+- Guerreiro: Palhaço e Embaixador
+- Reisado: Dona do Baile e figura de cordão
+- São Gonçalo da Mussuca: Patrão e dançador
+- Samba de Pareia
+- Samba de Aboio
+- Batucada de Estância
+- Batalhão
+
+Peças novas:
+- chapéu cônico com renda
+- cinco saias brancas com renda
+- rosto pintado de tabatinga
+- tamancos
+- kerékexé
+- lenço vermelho de mão
+- faca e foice de pau
+
+As pinturas corporais de Lambe-sujos e Caboclinhos não são desenhadas: são tradição da própria comunidade e não devem virar fantasia fora dela. Os trajes que a fonte não descreve estão marcados como figurino-tipo.
+
+Fonte: Kizomba dos Saberes, *Manifestações culturais*, https://www.kizombadosaberes.com.br/manifestacoes-culturais
+
 ### Catálogo de adereços e réplicas
 
 Botão **✦ Catálogo de adereços** (no topo e na aba Peças). Reúne cerca de 100 adereços das referências do Alinhavo, divididos em chapéus, coroas e cocares; máscaras e cabeças; cabelos e tranças; colares e joias; objetos de mão; armações e grandes adereços. Dá para filtrar por região e por dificuldade e para buscar por nome ou material.
