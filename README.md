@@ -28,6 +28,21 @@ No celular, as abas ficam numa barra fixa embaixo da tela e um espelho do croqui
 - A prancha pronta tem botão de baixar PNG e, no celular, de compartilhar direto pelo WhatsApp, e-mail ou outro app.
 - O app lembra a aba e as categorias abertas da última visita.
 
+
+### Catálogo de adereços e réplicas
+
+Botão **✦ Catálogo de adereços** (no topo e na aba Peças). Reúne cerca de 100 adereços das referências do Alinhavo, divididos em chapéus, coroas e cocares; máscaras e cabeças; cabelos e tranças; colares e joias; objetos de mão; armações e grandes adereços. Dá para filtrar por região e por dificuldade e para buscar por nome ou material.
+
+Cada ficha tem:
+- o modelo desenhado;
+- os figurinos e manifestações em que o adereço aparece, cada um com um botão que abre o figurino no croqui;
+- as referências;
+- os materiais acessíveis: EVA, papelão, papel machê, arame, contas, chapéu de palha, cabo de vassoura, tecido;
+- um passo a passo da réplica e os cuidados de segurança;
+- o botão **Vestir no croqui** e a opção de imprimir a ficha.
+
+Algumas peças são sagradas ou marcam a identidade de um povo. Essas fichas não trazem passo a passo da réplica e orientam a trabalhar com artistas e consultores desse povo. Objetos de orixás, de povos originários e de matriz africana trazem uma nota de respeito.
+
 ## O que o app faz
 
 - **Ficha da personagem:** espetáculo, cena, época, condição social, necessidades de cena, o que o figurino deve contar e a maneira de usar a roupa.

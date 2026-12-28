@@ -240,17 +240,68 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
 .quadro h4.rg:first-child{border-top:0;padding-top:0;margin-top:0}
 .quadro h5.eg{font:700 12.5px/1.2 Figtree,sans-serif;color:var(--muted);margin:10px 0 6px}
 @media(max-width:720px){.emnf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- catálogo de adereços ---- */
+.catov{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.catov[hidden]{display:none}
+.cath{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:16px 22px 10px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#26318a,#3b3f9e);color:#fff}
+.cath h2{margin:0;font:800 26px/1.1 Fraunces,Georgia,serif}.cath p{margin:4px 0 0;max-width:70ch;font-size:14px;color:#dfe2ff}
+.cath .btn{flex:none;background:#fff;color:#26318a}
+.catf{display:grid;gap:8px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--soft)}
+.catf input{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--bg);color:var(--ink)}
+.catchips{display:flex;flex-wrap:wrap;gap:6px}
+.catchips button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13px;color:var(--ink)}
+.catchips button[aria-pressed=true]{background:var(--anil);border-color:var(--anil);color:#fff}
+.catsel{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--muted)}.catsel label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.catsel select{margin-left:6px;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.catbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);min-height:0}
+.catgrid{overflow:auto;padding:14px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;align-content:start}
+.catgrid h3{grid-column:1/-1;margin:10px 0 0;font:800 15px/1.2 Figtree,sans-serif;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+.catgrid h3:first-child{border-top:0;margin-top:0;padding-top:0}
+.catit{display:grid;gap:4px;padding:6px 6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left;color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.2}
+.catit svg{width:100%;height:110px;background:#fbfbfe;border-radius:8px}
+.catit small{font-weight:500;color:var(--muted);font-size:11.5px}
+.catit[aria-pressed=true]{border-color:var(--anil);box-shadow:0 0 0 2px var(--anil) inset}
+@media(hover:hover){.catit:hover{border-color:var(--anil)}}
+.catdet{overflow:auto;padding:18px 22px 30px;border-left:1px solid var(--line);background:var(--soft)}
+.catdet h3{margin:4px 0 6px;font:800 24px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
+.catdet .ck{font:700 12px/1.2 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--pin,#e5466b)}
+.catdet .cm{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;margin:10px 0}
+.catdet .cm svg{width:150px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.catdet h4{margin:16px 0 6px;font:800 13px/1.2 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--anil)}
+.catdet p,.catdet li{font-size:14px;line-height:1.5}
+.catdet ol{padding-left:20px;margin:4px 0}
+.catdet .mats{display:flex;flex-wrap:wrap;gap:6px}
+.catdet .mats span{padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.catdet .usos{display:flex;flex-wrap:wrap;gap:6px}
+.catdet .usos button{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--ink)}
+@media(hover:hover){.catdet .usos button:hover{border-color:var(--anil)}}
+.catdet .seg{padding:10px 12px;border-radius:12px;background:#fff7e0;border:1px solid #f1dc93;font-size:13.5px}
+.catdet .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.catvazio{color:var(--muted);font-size:14px}
+.catbtn i{background:#f4d23c!important;color:#26318a!important}
+.catlink{width:100%;margin:0 0 10px;justify-content:center}
+@media(max-width:860px){.catchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.catchips button{flex:none}.catsel{gap:8px}.catsel select{max-width:150px}.catbody{grid-template-columns:1fr;overflow:auto}.catgrid{overflow:visible;padding:12px 14px}.catdet{border-left:0;border-top:1px solid var(--line);overflow:visible}.cath{padding:12px 14px 8px}.cath h2{font-size:21px}.cath p{font-size:13px}.catf{padding:10px 14px}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.catdet .cm{grid-template-columns:110px 1fr}.catdet .cm svg{width:110px;height:150px}}
+@media print{body.catprint>*:not(#catov){display:none!important}body.catprint #catov{position:static;display:block}body.catprint .cath .btn,body.catprint .catf,body.catprint .catgrid,body.catprint .catdet .acts{display:none!important}body.catprint .catbody{display:block}body.catprint .catdet{border:0;background:#fff;overflow:visible}}
 </style>
 <header class="top">
   <div class="wrap">
     <div>
       <h1><img class="logo" src="marca/alinhavo-logotipo-negativo.svg" alt="Alinhavo" width="300" height="88"></h1>
       <p>Crie figurinos sobre o croqui: da ficha da personagem à prancha final, com épocas tiradas da literatura de figurino em domínio público.</p>
-      <nav class="passos" aria-label="Croqui em 3 passos"><button type="button" data-go="epoca"><i>1</i>Escolha uma época</button><button type="button" data-go="pecas"><i>2</i>Troque peças e tecidos</button><button type="button" data-go="prancha"><i>3</i>Baixe a prancha</button></nav>
+      <nav class="passos" aria-label="Croqui em 3 passos"><button type="button" data-go="epoca"><i>1</i>Escolha uma época</button><button type="button" data-go="pecas"><i>2</i>Troque peças e tecidos</button><button type="button" data-go="prancha"><i>3</i>Baixe a prancha</button><button type="button" class="catbtn" data-cat-open><i>✦</i>Catálogo de adereços</button></nav>
     </div>
     <a id="inst" href="https://gomesreuel.github.io/alinhavo/" target="_blank" rel="noopener" hidden>⤓ Instalar o app</a>
   </div>
 </header>
+<section class="catov" id="catov" role="dialog" aria-modal="true" aria-labelledby="catT" hidden>
+  <header class="cath"><div><h2 id="catT">Catálogo de adereços</h2><p>Chapéus, coroas, máscaras, joias, objetos de mão e armações das referências do Alinhavo, com o modelo e um jeito de fazer a réplica com materiais acessíveis.</p></div><button type="button" class="btn" id="catX" aria-label="Fechar o catálogo">✕ Fechar</button></header>
+  <div class="catf">
+    <input id="catQ" type="search" placeholder="Buscar: coroa, máscara, lança, penas, EVA…" aria-label="Buscar no catálogo">
+    <div class="catchips" id="catTipo" role="toolbar" aria-label="Tipo de adereço"></div>
+    <div class="catsel"><label>Região <select id="catReg"></select></label><label>Dificuldade <select id="catDif"><option value="">todas</option><option value="1">fácil</option><option value="2">média</option><option value="3">difícil</option></select></label><span id="catN" aria-live="polite"></span></div>
+  </div>
+  <div class="catbody"><div class="catgrid" id="catG"></div><article class="catdet" id="catD" tabindex="-1"><p class="catvazio">Escolha um adereço para ver o modelo, onde ele aparece e como fazer a réplica.</p></article></div>
+</section>
 <div class="modal" id="instModal" role="dialog" aria-modal="true" aria-labelledby="instT"><div>
   <h2 id="instT">Instalar o Alinhavo</h2>
   <div id="instBody"></div>
@@ -448,6 +499,7 @@ input[type=range]{width:min(100%,320px);accent-color:var(--pin);height:44px}
     <div class="tab" id="tab-pecas">
       <h3>Peças e tecidos</h3>
       <p class="hint">Abra uma categoria, escolha a peça pelo desenho e depois a cor e o tecido. Sobreposições se acumulam. Toque numa peça no croqui para achá-la aqui.</p>
+      <button type="button" class="btn catlink" data-cat-open>✦ Catálogo de adereços e réplicas</button>
       <div class="pbusca"><label class="sr" for="pq">Buscar peça</label><input id="pq" type="search" placeholder="Buscar peça: gola, saia, plumas, coroa…" autocomplete="off"><div class="pres" id="pres" aria-live="polite"></div></div>
       <div class="pkh"><button type="button" id="pAbre">Abrir as vestidas</button><button type="button" id="pFecha">Fechar todas</button></div>
       <div id="pecas"></div>
@@ -1850,6 +1902,71 @@ $('#vmais').addEventListener('click',()=>{vSeed++;drawVars()});
 $('#vg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;push();const S=vList[+b.dataset.v];st.pecas=S.pecas;st.cores=S.cores;st.ep=null;all();toast&&toast('Variação aplicada. Use Desfazer para voltar.')});
 
 drawGal();all();try{const a=localStorage.getItem('alinhavo.aba');if(a&&document.getElementById('tab-'+a))tab(a)}catch(e){}
+
+/* ---------- catálogo de adereços e réplicas ---------- */
+{
+const ov=$('#catov');let catTipo='todos',catSel=null,lastFocus=null;
+const TIPOS=[['cabeca','Chapéus, coroas e cocares'],['mascara','Máscaras e cabeças'],['cabelo','Cabelos e tranças'],['joia','Colares e joias'],['mao','Objetos de mão'],['armacao','Armações e grandes adereços']];
+const MASC=new Set(['mascara','mascarabarba','capuzcaveira','cabecaurso','urupemacabeca','veumane','tagelmust','cabeleira']);
+function tipoOf(id){const g=GI[id];if(MASC.has(id))return'mascara';if(g.cat==='cabeca')return'cabeca';if(g.cat==='cabelo')return'cabelo';if(g.cat==='colar')return'joia';if(g.cat==='acessorio')return'mao';if(g.cat==='sobre'&&conf(id).k==='nada')return'armacao';return null}
+const ITENS=G.filter(g=>tipoOf(g.id)).map(g=>g.id);
+const USO={};for(const e of EPS)for(const[k,v]of Object.entries(e.pec))for(const id of[].concat(v))if(id){(USO[id]=USO[id]||[]).push(e)}
+/* técnicas de réplica com materiais acessíveis, reconhecidas pelo texto de materiais */
+const TEC=[
+ {k:/machê|mach[eê]/i,n:'Papel machê',m:['jornal','cola branca','água','balão ou argila','tinta acrílica','verniz'],p:['Faça o molde: um balão de festa, uma forma de argila ou o próprio rosto protegido com filme plástico.','Misture cola branca com um pouco de água e cole de 4 a 6 camadas de tiras de jornal, alternando a direção.','Deixe secar bem (um dia ao sol) entre as camadas mais grossas.','Retire o molde, recorte as bordas e os furos (olhos, respiro) e lixe.','Pinte com tinta acrílica e passe verniz ou cola branca diluída para proteger.']},
+ {k:/\bEVA\b/,n:'EVA',m:['placas de EVA','cola de contato ou cola quente','tesoura e estilete','tinta acrílica ou spray','elástico'],p:['Desenhe o modelo em papel, no tamanho certo, e prove na pessoa.','Transfira o desenho para o EVA e recorte com tesoura (estilete só com adulto).','Aqueça o EVA com secador para curvar e cole as partes com cola de contato ou cola quente.','Pinte com tinta acrílica; para dourado ou prateado, tinta metálica ou spray.','Prenda com elástico ou velcro e teste o conforto em movimento.']},
+ {k:/arame|aro|cipó|bambolê|mangueira|vareta/i,n:'Armação',m:['arame galvanizado ou cabide desmontado','fita crepe','alicate','bambolê ou mangueira (aros grandes)','tecido ou TNT para cobrir'],p:['Dobre o arame no formato principal e una as pontas torcendo e prendendo com fita crepe.','Reforce com travessas onde houver peso.','Encape toda a armação com fita crepe para não arranhar.','Cubra com tecido, TNT ou papel e costure ou cole as bordas.','Faça alças ou um cinto de fita larga para distribuir o peso no corpo.']},
+ {k:/papelão|papel cartão|papel/i,n:'Papelão',m:['papelão de caixa','cola branca ou quente','fita crepe','papel kraft ou tecido para forrar','tinta'],p:['Recorte a base em papelão, com o desenho do modelo.','Para curvar, umedeça levemente o papelão ou risque o verso sem cortar.','Una as partes com fita crepe e cola.','Forre com papel kraft ou tecido para esconder as emendas.','Pinte e aplique os enfeites por último.']},
+ {k:/palha|ouricuri|chapéu/i,n:'Chapéu-base',m:['chapéu de palha barato','tecido ou cetim para forrar','cola quente','fitas','espelhinhos, flores, purpurina'],p:['Compre um chapéu de palha simples e prove na pessoa.','Molde a aba (dobre, levante ou corte) prendendo com pontos de linha ou cola.','Forre com tecido, colando ou costurando pela borda.','Aplique os enfeites do centro para as bordas, equilibrando o peso dos dois lados.','Prenda um elástico de queixo se a dança for movimentada.']},
+ {k:/pena|pluma/i,n:'Plumária',m:['penas sintéticas de armarinho','ou penas de EVA e papel crepom','fita de algodão ou feltro como base','cola quente','linha'],p:['Recorte uma faixa-base de feltro ou fita no tamanho da cabeça ou da peça.','Separe as penas por tamanho e cor, das maiores (fundo) às menores (frente).','Cole ou costure as penas uma a uma, sobrepondo as bases.','Cubra a costura com uma fita bordada ou com miçangas.','Prefira penas sintéticas: penas de aves silvestres são protegidas por lei.']},
+ {k:/miçanga|conta|contas|missanga/i,n:'Contas e miçangas',m:['miçangas ou contas de plástico','fio de náilon ou elástico de bijuteria','fecho ou nó','agulha de miçanga'],p:['Planeje as cores e a ordem num papel, contando as contas por fio.','Enfie as contas no fio de náilon, sem apertar demais.','Para colares largos, costure fileiras sobre uma base de feltro ou EVA.','Arremate com nó duplo e uma gota de cola, ou com fecho.','Teste o peso no pescoço.']},
+ {k:/madeira|cabo|bambu|vassoura|bastão|vara/i,n:'Bastão',m:['cabo de vassoura ou bambu','lixa','tinta','fita ou tecido para enfeitar','EVA para pontas e remates'],p:['Corte o cabo no comprimento certo para a altura da pessoa.','Lixe e arredonde as pontas.','Faça a ponta, a lâmina ou o enfeite em EVA ou papelão, nunca em metal.','Pinte e enrole fitas ou tecido.','Treine o movimento com o bastão em cena, com distância dos colegas.']},
+ {k:/tecido|pano|lenço|fita|cetim|chita|lã|algodão/i,n:'Tecido',m:['tecido (chita, algodão, cetim)','linha e agulha','tesoura','alfinetes'],p:['Meça a pessoa e corte o tecido com margem de 2 cm.','Faça a bainha nas bordas para não desfiar.','Monte a peça com costura simples ou alinhavo.','Prove e ajuste.','Aplique os enfeites no fim.']},
+];
+const GEN={n:'Montagem simples',m:['papelão ou EVA','cola branca ou quente','tinta','tesoura'],p:['Desenhe o modelo em papel no tamanho real.','Escolha o material mais leve que dê o efeito: papelão, EVA, tecido ou sucata.','Recorte, monte e cole as partes.','Pinte e enfeite.','Prove em movimento e reforce onde soltar.']};
+function tecs(id){const c=conf(id),t=(c.mat||'')+' '+(c.mol||'')+' '+(c.avi||[]).join(' ');const r=TEC.filter(x=>x.k.test(t));return r.length?r.slice(0,2):[GEN]}
+function seguranca(id){const t=(conf(id).mat||'')+' '+GI[id].n,a=[];
+  if(/lança|espada|guiada|tridente|foice|flecha|machad|arco|cetro|bengala|bastão|vara/i.test(t))a.push('Objetos de cena não têm ponta nem fio: arredonde e faça lâminas em EVA ou papelão.');
+  if(/máscara|capuz|cabeça|véu|tagelmust|cabeleira/i.test(t))a.push('Deixe furos amplos de visão e de respiro e teste a máscara antes de dançar com ela.');
+  if(/armação|costeiro|burra|asas|cavalo|aro/i.test(t))a.push('Pese a peça e distribua o peso nos ombros e na cintura; faça pausas nos ensaios.');
+  a.push('Cola quente, estilete e spray só com um adulto e em lugar ventilado.');return a}
+const SAGR=id=>/não reproduz/i.test(conf(id).mat||'');
+const RESP=id=>{const gs=new Set((USO[id]||[]).map(e=>e.g));if(gs.has(GRP[2]))return'Objeto ligado ao culto dos orixás. Em cena, faça uma versão de estudo e, se puder, converse com uma casa de axé sobre o uso; não use em brincadeira ou fantasia.';if(gs.has(GRP[0])||gs.has(GRP[15]))return'Adereço de povos originários vivos. Use em estudos e criações feitas com respeito, de preferência com consultoria indígena, e nunca como fantasia.';if(gs.has(GRP[1])||gs.has(GRP[16]))return'Peça de matriz africana com sentido próprio para quem a usa. Pesquise a origem e apresente o contexto junto com a réplica.';return''};
+const regsOf=id=>[...new Set((USO[id]||[]).map(e=>{const r=regOf(e);return r?r.n:null}).filter(Boolean))];
+function fontesOf(id){const k=new Set();(USO[id]||[]).forEach(e=>(e.f||[]).forEach(x=>k.add(x)));return[...k].map(x=>SRC[x]).filter(Boolean).slice(0,5)}
+function filtered(){const q=fold($('#catQ').value.trim()),rg=$('#catReg').value,df=$('#catDif').value;
+  return ITENS.filter(id=>(catTipo==='todos'||tipoOf(id)===catTipo)&&(!rg||regsOf(id).includes(rg))&&(!df||String(conf(id).dif||1)===df)&&(!q||fold(GI[id].n+' '+GI[id].info+' '+(conf(id).mat||'')+' '+(USO[id]||[]).map(e=>e.n).join(' ')).includes(q)))}
+function drawGrid(){const ids=filtered();$('#catN').textContent=ids.length+' adereço'+(ids.length===1?'':'s');
+  const by=TIPOS.map(([k,n])=>[n,ids.filter(i=>tipoOf(i)===k)]).filter(x=>x[1].length);
+  $('#catG').innerHTML=by.length?by.map(([n,l])=>`<h3>${esc(n)} · ${l.length}</h3>`+l.map(id=>`<button type="button" class="catit" data-cid="${id}" aria-pressed="${catSel===id}">${pthumb(id,GI[id].cat,'c-'+id+'-')}<span>${esc(GI[id].n)}</span><small>${esc(((USO[id]||[]).length?(USO[id].length+' figurino'+(USO[id].length>1?'s':'')):'peça avulsa')+' · '+DIF[conf(id).dif||1])}</small></button>`).join('')).join(''):'<p class="catvazio">Nada encontrado. Tente outra palavra ou outro filtro.</p>';fit($('#catG'))}
+function fit(root){root.querySelectorAll('svg[viewBox]').forEach(v=>{if(v.dataset.fit)return;const g=v.lastElementChild;if(!g||g===v.firstElementChild)return;try{const b=g.getBBox();if(b.width<2)return;const p=Math.max(b.width,b.height)*.14+6,w=b.width+2*p,h=b.height+2*p,r=v.closest('.cm')?1.33:.82,W=Math.max(w,h/r),H=Math.max(h,w*r);v.setAttribute('viewBox',`${b.x+b.width/2-W/2} ${b.y+b.height/2-H/2} ${W} ${H}`);v.dataset.fit=1}catch(e){}})}
+function drawDet(id){catSel=id;const g=GI[id],c=conf(id),T=tecs(id),mats=[...new Set(T.flatMap(t=>t.m))],us=USO[id]||[],fs=fontesOf(id);
+  const own=(CONFO[id]||{}).pas,pas=own&&own.length?own:T[0].p.concat(T[1]?['Combine com a técnica de '+T[1].n.toLowerCase()+' para os detalhes.']:[]);
+  $('#catD').innerHTML=`<p class="ck">${esc((TIPOS.find(t=>t[0]===tipoOf(id))||[])[1]||'')}</p><h3>${esc(g.n)}</h3>
+  <div class="cm">${pthumb(id,g.cat,'cd-'+id+'-')}<div><p>${esc(g.info)}</p></div></div>
+  <h4>${SAGR(id)?'Sobre a peça':'Materiais acessíveis'}</h4>${c.mat?`<p>${esc(c.mat)}</p>`:''}${SAGR(id)?'':`<div class="mats">${mats.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`}
+  ${SAGR(id)?`<h4>Réplica</h4><div class="seg">Este catálogo não traz passo a passo desta peça: ela é sagrada ou marca a identidade de um povo. Para a cena, convide artistas e consultores desse povo, ou estude a peça pelo desenho e pelas fontes.</div>`:`<h4>Como fazer a réplica · ${esc(T.map(t=>t.n).join(' + '))}</h4><ol>${pas.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`}${RESP(id)&&!SAGR(id)?`<h4>Respeito</h4><div class="seg">${esc(RESP(id))}</div>`:''}
+  <p><b>Dificuldade:</b> ${DIF[c.dif||1]}</p>
+  <h4>Cuidados</h4><div class="seg">${seguranca(id).map(x=>esc(x)).join('<br>')}</div>
+  <h4>Aparece em</h4>${us.length?`<div class="usos">${us.map(e=>`<button type="button" data-cep="${e.id}" title="Abrir este figurino no croqui">${esc(e.n)}</button>`).join('')}</div>`:'<p>Peça avulsa, para combinar livremente.</p>'}
+  ${fs.length?`<h4>Referências</h4><ul>${fs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="acts"><button type="button" class="btn giz" data-cwear="${id}">Vestir no croqui</button><button type="button" class="btn" id="catPr">Imprimir esta ficha</button></div>`;fit($('#catD'));
+  drawGrid();if(matchMedia('(max-width:860px)').matches)$('#catD').scrollIntoView({behavior:'smooth',block:'start'});else $('#catD').scrollTop=0}
+function openCat(){lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow='hidden';
+  $('#catTipo').innerHTML=[['todos','Todos']].concat(TIPOS).map(([k,n])=>`<button type="button" data-ct="${k}" aria-pressed="${catTipo===k}">${esc(n)}</button>`).join('');
+  $('#catReg').innerHTML='<option value="">todas</option>'+REGS.map(r=>`<option>${esc(r.n)}</option>`).join('');
+  drawGrid();$('#catQ').focus()}
+function closeCat(){ov.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.querySelectorAll('[data-cat-open]').forEach(b=>b.addEventListener('click',openCat));
+$('#catX').addEventListener('click',closeCat);
+ov.addEventListener('keydown',e=>{if(e.key==='Escape')closeCat()});
+$('#catQ').addEventListener('input',drawGrid);$('#catReg').addEventListener('change',drawGrid);$('#catDif').addEventListener('change',drawGrid);
+$('#catTipo').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;catTipo=b.dataset.ct;$('#catTipo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid()});
+$('#catG').addEventListener('click',e=>{const b=e.target.closest('[data-cid]');if(b)drawDet(b.dataset.cid)});
+$('#catD').addEventListener('click',e=>{const ep=e.target.closest('[data-cep]');if(ep){closeCat();pickEp(ep.dataset.cep);tab('croqui');return}
+  const w=e.target.closest('[data-cwear]');if(w){const id=w.dataset.cwear,cat=GI[id].cat;closeCat();tab('pecas');pOpen.add(cat);drawPecas();const t=document.querySelector(`#pecas [data-pick="${cat}|${id}"]`);if(t&&t.getAttribute('aria-pressed')!=='true')t.click();toast&&toast(GI[id].n+' no croqui.');return}
+  if(e.target.id==='catPr'){document.body.classList.add('catprint');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('catprint'),300)},50)}});
+}
 
 /* ---------- croqui em 360° ---------- */
 {
