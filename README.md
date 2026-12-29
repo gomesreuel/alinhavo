@@ -59,6 +59,12 @@ As pinturas corporais de Lambe-sujos e Caboclinhos não são desenhadas: são tr
 
 Fonte: Kizomba dos Saberes, *Manifestações culturais*, https://www.kizombadosaberes.com.br/manifestacoes-culturais
 
+### Aguada em aquarela e paletas harmônicas
+
+- **Modo Aguada:** cada peça é pintada em camadas transparentes em *multiply*, com borda seca descontínua, grão de pigmento e textura de papel. As técnicas vêm da skill [watercolor-svg](https://github.com/ABYR1206/watercolor-svg) (MIT).
+- **Variações e "Harmonizar as cores atuais":** paletas geradas em OKLCH a partir da cor principal do figurino, nas harmonias análoga, complementar, tríade e complementar dividida. A claridade varia com o croma fixo, as peças grandes recebem a cor dominante, os adereços recebem o acento, e as zonas barrentas são evitadas. Os princípios vêm da skill [color-expert](https://github.com/meodai/skill.color-expert) (CC BY 4.0).
+- **Ajustes da auditoria [Hallmark](https://github.com/Nutlope/hallmark) (MIT):** botões desativados agora mudam o fundo, o texto e o cursor, e não só a opacidade; os rótulos em caixa-alta espaçada passaram a ser escritos normalmente.
+
 ### Catálogo de adereços e réplicas
 
 Botão **✦ Catálogo de adereços** (no topo e na aba Peças). Reúne cerca de 100 adereços das referências do Alinhavo, divididos em chapéus, coroas e cocares; máscaras e cabeças; cabelos e tranças; colares e joias; objetos de mão; armações e grandes adereços. Dá para filtrar por região e por dificuldade e para buscar por nome ou material.

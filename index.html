@@ -125,7 +125,7 @@ textarea{min-height:66px;resize:vertical}
 @media(min-width:1000px){.tabs button>svg{display:none}.tabs button{padding:8px 10px}}
 #inst .xm{display:none}@media(max-width:720px){#inst .xs{display:none}#inst .xm{display:inline}.tb select.msel{min-width:120px}#b360{padding:0 10px}.tb{gap:5px}}
 .tb .ic svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled{opacity:.55;cursor:not-allowed;background:var(--soft);color:var(--muted);border-style:dashed}
 .tabs .sh{display:none}
 @media(max-width:999px){
  .tb{flex-wrap:nowrap;width:100%}
@@ -224,7 +224,8 @@ textarea{min-height:66px;resize:vertical}
 .vg button:nth-child(4n+1){background:#e9ecff}.vg button:nth-child(4n+2){background:#fbf1c7}.vg button:nth-child(4n+3){background:#ece6fb}.vg button:nth-child(4n+4){background:#fbe4ea}
 .vg svg{width:100%;height:auto;display:block}
 @media(hover:hover){.vg button:hover{border-color:var(--anil);transform:translateY(-2px)}}
-.vb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.vhar{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.vhar select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.vb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end;margin-top:8px}
 #vars[hidden]{display:none}
 body .egrp .mini{background:var(--mb,#fbfbfe)}
 .emnf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 14px}
@@ -264,7 +265,7 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
 @media(hover:hover){.catit:hover{border-color:var(--anil)}}
 .catdet{overflow:auto;padding:18px 22px 30px;border-left:1px solid var(--line);background:var(--soft)}
 .catdet h3{margin:4px 0 6px;font:800 24px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
-.catdet .ck{font:700 12px/1.2 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--pin,#e5466b)}
+.catdet .ck{font:700 13px/1.2 Figtree,sans-serif;color:var(--pin,#e5466b)}
 .catdet .cm{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;margin:10px 0}
 .catdet .cm svg{width:150px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .catdet h4{margin:16px 0 6px;font:800 13px/1.2 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--anil)}
@@ -323,7 +324,7 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
         <button class="btn ic" id="novo" type="button" title="Tirar todas as peças do croqui" aria-label="Croqui em branco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Limpar</span></button>
       </div>
     </div>
-    <div id="vars" hidden><div class="vh"><b>Variações deste figurino</b><span>Toque numa para usar. Dá para desfazer.</span></div><div class="vg" id="vg"></div><div class="vb"><button type="button" class="btn" id="vmais">↻ Outras variações</button><button type="button" class="btn" id="vfecha">Fechar</button></div></div>
+    <div id="vars" hidden><div class="vh"><b>Variações deste figurino</b><span>Toque numa para usar. Dá para desfazer.</span></div><div class="vg" id="vg"></div><div class="vb"><button type="button" class="btn" id="vmais">↻ Outras variações</button><label class="vhar">Harmonia <select id="vharm"><option value="mix">variada</option><option value="ref">paletas das referências</option><option value="ana">análoga</option><option value="comp">complementar</option><option value="tri">tríade</option><option value="split">complementar dividida</option></select></label><button type="button" class="btn" id="vharmo">Harmonizar as cores atuais</button><button type="button" class="btn" id="vfecha">Fechar</button></div></div>
     <svg id="fig" viewBox="0 0 460 700" role="img" aria-label="Croqui com o figurino em criação"></svg>
     <div id="v3" hidden>
       <canvas id="v3c" role="img" aria-label="Croqui em 360 graus. Arraste para os lados para girar."></canvas>
@@ -413,7 +414,7 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
 .epnote{margin-top:12px;padding:12px 14px;border-left:4px solid var(--giz);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px}
 /* quadro único de miniaturas */
 .quadro{border:1px solid var(--line);border-radius:16px;background:var(--soft);padding:12px;margin-bottom:12px}
-.quadro .ql{font:700 12px/1.2 Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.quadro .ql{font:700 13px/1.2 Figtree,sans-serif;color:var(--muted);margin:0 0 8px}
 body .tab .egrp{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;overflow:visible;margin:0 0 14px;padding:0;background:none;backdrop-filter:none;border:0}
 body .egrp button{display:grid;justify-items:center;align-content:start;gap:4px;min-height:0;padding:6px 6px 8px;border-radius:12px;text-align:center;font-size:13px}
 body .egrp button.all{padding:6px 6px 8px}
@@ -1349,6 +1350,17 @@ function sty(mode,fill){
   if(mode==='ilu')return`fill="${fill}" stroke="#2a2335" stroke-width="1.15" stroke-opacity=".85" stroke-linejoin="round" stroke-linecap="round"`;
   return`fill="${fill}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"`;
 }
+/* aguada em aquarela: camadas transparentes em multiply, borda seca descontínua e grão (técnicas da skill watercolor-svg) */
+function hs(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function wc(d,fill,base,fr,key){let r=hs(key);const rn=()=>{r=Math.imul(r^r>>>15,2246822507)^Math.imul(r^r>>>13,3266489909);r>>>=0;return r/4294967296};
+  const dark=/^#/.test(base)?shade(base,-.38):'#3d3650',dash=()=>Array.from({length:6},(_,i)=>(i%2?3+rn()*9:8+rn()*26).toFixed(1)).join(' ');
+  let o=`<g style="mix-blend-mode:multiply">`;
+  o+=`<path d="${d}" fill="${fill}" fill-opacity=".5"${fr}/>`;
+  for(let i=0;i<3;i++)o+=`<path d="${d}" fill="${fill}" fill-opacity=".15"${fr} transform="translate(${((rn()-.5)*2.6).toFixed(2)} ${((rn()-.5)*2.6).toFixed(2)})"/>`;
+  o+=`<path d="${d}" fill="${/^#/.test(base)?shade(base,-.18):fill}" fill-opacity=".1"${fr} transform="translate(${((rn()-.5)*1.4).toFixed(2)} ${(1+rn()*1.5).toFixed(2)})"/>`;
+  o+=`<path d="${d}" fill="none" stroke="${dark}" stroke-width="1.5" stroke-opacity=".42" stroke-linecap="round" stroke-dasharray="${dash()}" stroke-dashoffset="${(rn()*40).toFixed(1)}"/>`;
+  o+=`<path d="${d}" fill="none" stroke="${dark}" stroke-width=".8" stroke-opacity=".3" stroke-linecap="round" stroke-dasharray="${dash()}" stroke-dashoffset="${(rn()*40).toFixed(1)}"/>`;
+  return o+`</g>`}
 function body(L,skin,o={}){
   const{cx,h,y,S,B,W,P,k,nk,shp,eo,ei,wo,wi,ap}=L;
   const a=sty(o.mode,skin);
@@ -1391,7 +1403,8 @@ function figure0(o={},S=st){
   const g=id=>{const gm=GI[id],cc=col(id,S);const br=o.back?backRule(id):null;if(br==='hide')return'';const r0=gm.draw(L),r=br?{p:(br.endsWith('plain')?r0.p.filter(x=>typeof x==='string'||!x.c):r0.p),d:[]}:r0;if(br&&br.startsWith('wrap'))r.p=[ell(L.cx,Y0+.48*L.h,.4*L.h,.55*L.h),...r.p];let fill=cc.c;
     if(cc.t!=='liso'&&colr){defs+=patDef(px+'pt-'+id,cc.c,cc.t);fill=`url(#${px}pt-${id})`}
     const fr=gm.fr?` fill-rule="${gm.fr}"`:'';let s='';
-    for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){s+=`<path d="${it.d}" ${gm.ns&&colr?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`;if(mode==='ilu'&&!gm.ns&&!gm.fr)s+=iluShade(it.d,px,it.c&&it.c!=='none'?it.c:cc.c)}
+    let pi=0;for(const it of r.p.map(x=>typeof x==='string'?{d:x}:x)){if(mode==='aguada'&&!gm.ns){s+=wc(it.d,it.c||fill,it.c&&it.c!=='none'?it.c:cc.c,fr,id+':'+(pi++));continue}s+=`<path d="${it.d}" ${gm.ns&&colr?`fill="${it.c||fill}" fill-opacity=".9"`:sty(mode,it.c||fill)}${fr}/>`;if(vol&&!it.c&&!gm.ns)s+=`<path d="${it.d}" fill="url(#${px}vol)"${fr} pointer-events="none"/>`;if(mode==='ilu'&&!gm.ns&&!gm.fr)s+=iluShade(it.d,px,it.c&&it.c!=='none'?it.c:cc.c)}
+    if(r.d.length&&!o.nodet&&mode==='aguada')s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${/^#/.test(cc.c)?shade(cc.c,-.45):'#4a4560'}" stroke-width="1.1" stroke-opacity=".35" stroke-linecap="round" stroke-dasharray="18 4 9 3" pointer-events="none"/>`;
     if(r.d.length&&!o.nodet&&mode==='ilu')s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${shade(cc.c,-.5)}" stroke-width="3.2" stroke-opacity=".22" stroke-linecap="round" pointer-events="none"/><path d="${r.d.join(' ')}" fill="none" stroke="#2a2335" stroke-width=".8" opacity=".55" stroke-linecap="round" pointer-events="none"/>`;
     if(r.d.length&&!o.nodet&&(mode==='final'||mode==='lapis'||mode==='tec'))s+=`<path d="${r.d.join(' ')}" fill="none" stroke="${mode==='lapis'?'#7c819c':mode==='tec'?'#1b1b1f':INK}" stroke-width="${mode==='tec'?1.1:.9}" opacity="${mode==='lapis'?'.85':mode==='tec'?'.95':'.6'}" pointer-events="none"/>`;
     return`<g data-g="${id}"><title>${esc(gm.n)}</title>${s}</g>`};
@@ -1403,6 +1416,10 @@ function figure0(o={},S=st){
   if(mode==='ilu'&&ids.includes('pintrosto'))out+=face(L,(st.cores.pintrosto||{}).c||'#f4f1ea');
   out+=body(L,skin,{arms:1,mode,px});
   for(const id of ids)if(GI[id].z>22)out+=g(id);
+  if(mode==='aguada'){const fx=!px||px==='pdf-';
+    defs+=`<filter id="${px}wcf" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .18  0 0 0 0 .14  0 0 0 0 .22  .55 0 0 0 -.2" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gr"/><feMerge><feMergeNode in="d"/><feMergeNode in="gr"/></feMerge></filter><filter id="${px}paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="2" result="t"/><feDiffuseLighting in="t" lighting-color="#fffaf0" surfaceScale=".9" result="l"><feDistantLight azimuth="45" elevation="62"/></feDiffuseLighting></filter>`;
+    const paper=fx?`<rect x="0" y="0" width="460" height="${FLOOR+40}" filter="url(#${px}paper)" opacity=".22" pointer-events="none"/>`:'';
+    out=paper+`<g style="isolation:isolate"${fx?` filter="url(#${px}wcf)"`:''}>${out}</g>`}
   if(mode==='ilu'){
     const lum=x=>{const n=parseInt(x.slice(1,7),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};const big=['inteiro','saia','sobre','corpo','pernas'];const main=(ids.filter(i=>big.includes(GI[i].cat)).map(i=>col(i,S).c).concat(ids.map(i=>col(i,S).c)).find(x=>/^#[0-9a-f]{6}/i.test(x||'')&&lum(x)>.22&&lum(x)<.86)||'#9fa8da');
     const fx=!px||px==='pdf-';
@@ -1928,10 +1945,24 @@ document.querySelectorAll('.passos [data-go]').forEach(b=>b.addEventListener('cl
 /* variações */
 const VPAL=[['#26318a','#d4a72c','#ffffff','#c23b3b'],['#2e7d4f','#f4d23c','#f2ead8','#5b3f8c'],['#c23b3b','#1b1b1f','#f7f5f0','#d4a72c'],['#5b3f8c','#e5466b','#fbe4ea','#26318a'],['#e07b2b','#2f4f7a','#f2ead8','#2e7d4f'],['#1f2a5c','#9fc3c9','#ffffff','#e5466b'],['#8a5a2b','#e9d8a6','#f7f5f0','#2e7d4f']];
 const TEX=['liso','liso','listras','xadrez','poa','brocado'];
+/* paletas em OKLCH (técnicas da skill color-expert): matiz-base do figurino, claridade variada com croma fixo, peso por tamanho de peça e fuga das zonas barrentas */
+const okl={toLin:c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,toS:c=>c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055,
+ fromHex(h){const n=parseInt(h.slice(1,7),16),[r,g,b]=[n>>16,n>>8&255,n&255].map(v=>okl.toLin(v/255));const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return{L,C:Math.hypot(A,B),H:(Math.atan2(B,A)*180/Math.PI+360)%360}},
+ rgb(L,C,H){const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180);const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]},
+ hex(L,C,H){let c=C,v=okl.rgb(L,c,H);while(c>0&&v.some(x=>x<0||x>1)){c-=.005;v=okl.rgb(L,c,H)}return'#'+v.map(x=>Math.round(Math.min(1,Math.max(0,okl.toS(Math.min(1,Math.max(0,x)))))*255).toString(16).padStart(2,'0')).join('')}};
+function clean(L,C,H){if(H>65&&H<115&&L<.62&&C>.03)L=.74;return okl.hex(L,C,H)}
+function harmonia(kind,H0,rnd){const j=()=>(rnd()-.5)*14,H=k=>(H0+k+j()+360)%360;
+  const hs={ana:[0,-32,34,-18],comp:[0,180,0,180],tri:[0,120,240,120],split:[0,150,210,30]}[kind]||[0,180,0,180];
+  return{dom:clean(.46+rnd()*.12,.12,H(hs[0])),sup:clean(.7+rnd()*.08,.1,H(hs[1])),neu:okl.hex(.95,.018,H(hs[0])),acc:clean(.64,.16,H(hs[2])),ext:clean(.36,.08,H(hs[3]))}}
+const PAPEL={inteiro:'dom',saia:'dom',corpo:'dom',pernas:'sup',sobre:'sup',mangas:'neu',gola:'neu',meias:'neu',colar:'acc',cabeca:'acc',acessorio:'acc',pes:'ext',cabelo:'ext'};
+function mainHue(S){const big=['inteiro','saia','corpo','sobre','pernas'];const ids=activeIds(S);const c=(ids.filter(i=>big.includes(GI[i].cat)).map(i=>col(i,S).c).find(x=>/^#[0-9a-f]{6}/i.test(x||'')&&okl.fromHex(x).C>.04));return c?okl.fromHex(c).H:null}
+function paintHarm(S,kind,rnd,keep=true){const mh=keep?mainHue(S):null,h0=mh??rnd()*360,P=harmonia(kind,h0,rnd);S.cores=S.cores||{};for(const id of activeIds(S)){if(GI[id].cat==='pintura')continue;const old=S.cores[id]||{};S.cores[id]={c:P[PAPEL[GI[id].cat]||'sup'],t:old.t||GI[id].t}}}
 function variant(seed){const S=JSON.parse(JSON.stringify(st));const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
   const cats=CATS.map(c=>c[0]).filter(c=>c!=='sobre'&&c!=='pintura'&&S.pecas[c]&&GI[S.pecas[c]]);
   for(let k=0;k<2&&cats.length;k++){const c=cats.splice(Math.floor(rnd()*cats.length),1)[0];const alt=G.filter(g=>g.cat===c&&g.id!==S.pecas[c]);if(alt.length&&rnd()<.75)S.pecas[c]=alt[Math.floor(rnd()*alt.length)].id}
-  const pal=VPAL[Math.floor(rnd()*VPAL.length)];let i=0;S.cores=S.cores||{};
+  const hk=($('#vharm')||{}).value||'mix',kind=hk==='mix'?['ref','ana','comp','tri','split'][Math.floor(rnd()*5)]:hk;S.cores=S.cores||{};
+  if(kind!=='ref'){paintHarm(S,kind,rnd,rnd()<.5);for(const id of activeIds(S))if(S.cores[id]&&rnd()<.25)S.cores[id].t=TEX[Math.floor(rnd()*TEX.length)];return S}
+  const pal=VPAL[Math.floor(rnd()*VPAL.length)];let i=0;
   for(const id of activeIds(S)){const old=(S.cores[id]||{}).t||GI[id].t;S.cores[id]={c:pal[i++%pal.length],t:rnd()<.3?TEX[Math.floor(rnd()*TEX.length)]:old}}
   return S}
 let vSeed=7,vList=[];
@@ -1940,6 +1971,8 @@ function showVars(on){$('#vars').hidden=!on;$('#bvar').setAttribute('aria-expand
 $('#bvar').addEventListener('click',()=>showVars($('#vars').hidden));
 $('#vfecha').addEventListener('click',()=>showVars(false));
 $('#vmais').addEventListener('click',()=>{vSeed++;drawVars()});
+$('#vharm').addEventListener('change',drawVars);
+$('#vharmo').addEventListener('click',()=>{push();let sd=Date.now()%233280;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};const k=$('#vharm').value;paintHarm(st,k==='mix'||k==='ref'?'comp':k,rnd);st.ep=null;all();drawVars();toast&&toast('Cores harmonizadas a partir da cor principal. Use Desfazer para voltar.')});
 $('#vg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;push();const S=vList[+b.dataset.v];st.pecas=S.pecas;st.cores=S.cores;st.ep=null;all();toast&&toast('Variação aplicada. Use Desfazer para voltar.')});
 
 drawGal();all();try{const a=localStorage.getItem('alinhavo.aba');if(a&&document.getElementById('tab-'+a))tab(a)}catch(e){}
@@ -1951,7 +1984,7 @@ const TIPOS=[['cabeca','Chapéus, coroas e cocares'],['mascara','Máscaras e cab
 const MASC=new Set(['mascara','mascarabarba','capuzcaveira','cabecaurso','urupemacabeca','veumane','tagelmust','cabeleira']);
 function tipoOf(id){const g=GI[id];if(MASC.has(id))return'mascara';if(g.cat==='cabeca')return'cabeca';if(g.cat==='cabelo')return'cabelo';if(g.cat==='colar')return'joia';if(g.cat==='acessorio')return'mao';if(g.cat==='sobre'&&conf(id).k==='nada')return'armacao';return null}
 const ITENS=G.filter(g=>tipoOf(g.id)).map(g=>g.id);
-const FOTO=new Set('abeti,adechorao,aureola,bandos,bengala,bicorne,boina,bombin,boure,cabecaplumas,cabecaurso,cabeleira,cafuringa,capacete,capota,capuzcaveira,cartola,chapeu1910,chapeuconico,chapeufitas,chapeuigreja,chapeureisado,chifres,chullo,cloche,cocarpavao,cocarplumas,colardiscos,contas,coque,coroa,couro,curto,diadema,elmo,empoada,faixacabeca,fila,florcabelo,gele,lencocabeca,leque,llautu,mascara,mascarabarba,montera,mosqueteiro,otjikaiva,ouro,palheta,peruca14,pouf,quepe,quepeoficial,tagelmust,tocoyal,torco,touca,trancas,trapelakucha,trarilonco,tricornio,urupemacabeca,veumane,yaci'.split(','));const foto=(id,c)=>FOTO.has(id)?`<img class="${c}" src="fotos/${id}.jpg" alt="Foto ilustrativa de uma réplica: ${esc(GI[id].n)}" loading="lazy">`:'';
+const FOTO=new Set('abeti,adechorao,aureola,bandos,bengala,bicorne,boina,bombin,boure,cabecaplumas,cabecaurso,cabeleira,cafuringa,capacete,capota,capuzcaveira,cartola,chapeu1910,chapeuconico,chapeufitas,chapeuigreja,chapeureisado,chifres,chullo,cloche,cocarpavao,cocarplumas,colardiscos,contas,coque,coroa,couro,curto,diadema,elmo,empoada,faixacabeca,fila,florcabelo,gele,lencocabeca,leque,llautu,maraca,mascara,mascarabarba,montera,mosqueteiro,otjikaiva,ouro,oxe,palheta,peruca14,pouf,quepe,quepeoficial,tagelmust,tocoyal,torco,touca,trancas,trapelakucha,trarilonco,tricornio,urupemacabeca,veumane,yaci'.split(','));const foto=(id,c)=>FOTO.has(id)?`<img class="${c}" src="fotos/${id}.jpg" alt="Foto ilustrativa de uma réplica: ${esc(GI[id].n)}" loading="lazy">`:'';
 const USO={};for(const e of EPS)for(const[k,v]of Object.entries(e.pec))for(const id of[].concat(v))if(id){(USO[id]=USO[id]||[]).push(e)}
 /* técnicas de réplica com materiais acessíveis, reconhecidas pelo texto de materiais */
 const TEC=[
