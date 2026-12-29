@@ -258,7 +258,7 @@ body .egrp .mini{background:var(--mb,#fbfbfe)}
 .catgrid h3{grid-column:1/-1;margin:10px 0 0;font:800 15px/1.2 Figtree,sans-serif;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
 .catgrid h3:first-child{border-top:0;margin-top:0;padding-top:0}
 .catit{display:grid;gap:4px;padding:6px 6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left;color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.2}
-.catit svg{width:100%;height:110px;background:#fbfbfe;border-radius:8px}
+.catit svg{width:100%;height:110px;background:#fbfbfe;border-radius:8px}.catit .catph{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#f1efe9}.catfoto{margin:8px 0 4px}.catfoto img{display:block;width:100%;max-height:340px;object-fit:contain;background:#f1efe9;border-radius:12px;border:1px solid var(--line)}.catfoto figcaption{font-size:12px;color:var(--muted);margin-top:4px}
 .catit small{font-weight:500;color:var(--muted);font-size:11.5px}
 .catit[aria-pressed=true]{border-color:var(--anil);box-shadow:0 0 0 2px var(--anil) inset}
 @media(hover:hover){.catit:hover{border-color:var(--anil)}}
@@ -1951,6 +1951,7 @@ const TIPOS=[['cabeca','Chapéus, coroas e cocares'],['mascara','Máscaras e cab
 const MASC=new Set(['mascara','mascarabarba','capuzcaveira','cabecaurso','urupemacabeca','veumane','tagelmust','cabeleira']);
 function tipoOf(id){const g=GI[id];if(MASC.has(id))return'mascara';if(g.cat==='cabeca')return'cabeca';if(g.cat==='cabelo')return'cabelo';if(g.cat==='colar')return'joia';if(g.cat==='acessorio')return'mao';if(g.cat==='sobre'&&conf(id).k==='nada')return'armacao';return null}
 const ITENS=G.filter(g=>tipoOf(g.id)).map(g=>g.id);
+const FOTO=new Set('abeti,adechorao,aureola,bandos,bengala,bicorne,boina,bombin,boure,cabecaplumas,cabecaurso,cabeleira,cafuringa,capacete,capota,capuzcaveira,cartola,chapeu1910,chapeuconico,chapeufitas,chapeuigreja,chapeureisado,chifres,chullo,cloche,cocarpavao,cocarplumas,colardiscos,contas,coque,coroa,couro,curto,diadema,elmo,empoada,faixacabeca,fila,florcabelo,gele,lencocabeca,leque,llautu,mascara,mascarabarba,montera,mosqueteiro,otjikaiva,ouro,palheta,peruca14,pouf,quepe,quepeoficial,tagelmust,tocoyal,torco,touca,trancas,trapelakucha,trarilonco,tricornio,urupemacabeca,veumane,yaci'.split(','));const foto=(id,c)=>FOTO.has(id)?`<img class="${c}" src="fotos/${id}.jpg" alt="Foto ilustrativa de uma réplica: ${esc(GI[id].n)}" loading="lazy">`:'';
 const USO={};for(const e of EPS)for(const[k,v]of Object.entries(e.pec))for(const id of[].concat(v))if(id){(USO[id]=USO[id]||[]).push(e)}
 /* técnicas de réplica com materiais acessíveis, reconhecidas pelo texto de materiais */
 const TEC=[
@@ -1979,12 +1980,12 @@ function filtered(){const q=fold($('#catQ').value.trim()),rg=$('#catReg').value,
   return ITENS.filter(id=>(catTipo==='todos'||tipoOf(id)===catTipo)&&(!rg||regsOf(id).includes(rg))&&(!df||String(conf(id).dif||1)===df)&&(!q||fold(GI[id].n+' '+GI[id].info+' '+(conf(id).mat||'')+' '+(USO[id]||[]).map(e=>e.n).join(' ')).includes(q)))}
 function drawGrid(){const ids=filtered();$('#catN').textContent=ids.length+' adereço'+(ids.length===1?'':'s');
   const by=TIPOS.map(([k,n])=>[n,ids.filter(i=>tipoOf(i)===k)]).filter(x=>x[1].length);
-  $('#catG').innerHTML=by.length?by.map(([n,l])=>`<h3>${esc(n)} · ${l.length}</h3>`+l.map(id=>`<button type="button" class="catit" data-cid="${id}" aria-pressed="${catSel===id}">${pthumb(id,GI[id].cat,'c-'+id+'-')}<span>${esc(GI[id].n)}</span><small>${esc(((USO[id]||[]).length?(USO[id].length+' figurino'+(USO[id].length>1?'s':'')):'peça avulsa')+' · '+DIF[conf(id).dif||1])}</small></button>`).join('')).join(''):'<p class="catvazio">Nada encontrado. Tente outra palavra ou outro filtro.</p>';fit($('#catG'))}
+  $('#catG').innerHTML=by.length?by.map(([n,l])=>`<h3>${esc(n)} · ${l.length}</h3>`+l.map(id=>`<button type="button" class="catit" data-cid="${id}" aria-pressed="${catSel===id}">${FOTO.has(id)?foto(id,'catph'):pthumb(id,GI[id].cat,'c-'+id+'-')}<span>${esc(GI[id].n)}</span><small>${esc(((USO[id]||[]).length?(USO[id].length+' figurino'+(USO[id].length>1?'s':'')):'peça avulsa')+' · '+DIF[conf(id).dif||1])}</small></button>`).join('')).join(''):'<p class="catvazio">Nada encontrado. Tente outra palavra ou outro filtro.</p>';fit($('#catG'))}
 function fit(root){root.querySelectorAll('svg[viewBox]').forEach(v=>{if(v.dataset.fit)return;const g=v.lastElementChild;if(!g||g===v.firstElementChild)return;try{const b=g.getBBox();if(b.width<2)return;const p=Math.max(b.width,b.height)*.14+6,w=b.width+2*p,h=b.height+2*p,r=v.closest('.cm')?1.33:.82,W=Math.max(w,h/r),H=Math.max(h,w*r);v.setAttribute('viewBox',`${b.x+b.width/2-W/2} ${b.y+b.height/2-H/2} ${W} ${H}`);v.dataset.fit=1}catch(e){}})}
 function drawDet(id){catSel=id;const g=GI[id],c=conf(id),T=tecs(id),mats=[...new Set(T.flatMap(t=>t.m))],us=USO[id]||[],fs=fontesOf(id);
   const own=(CONFO[id]||{}).pas,pas=own&&own.length?own:T[0].p.concat(T[1]?['Combine com a técnica de '+T[1].n.toLowerCase()+' para os detalhes.']:[]);
   $('#catD').innerHTML=`<p class="ck">${esc((TIPOS.find(t=>t[0]===tipoOf(id))||[])[1]||'')}</p><h3>${esc(g.n)}</h3>
-  <div class="cm">${pthumb(id,g.cat,'cd-'+id+'-')}<div><p>${esc(g.info)}</p></div></div>
+  ${FOTO.has(id)?`<figure class="catfoto">${foto(id,'')}<figcaption>Foto ilustrativa de uma réplica, gerada no Canva</figcaption></figure>`:''}<div class="cm">${pthumb(id,g.cat,'cd-'+id+'-')}<div><p>${esc(g.info)}</p></div></div>
   <h4>${SAGR(id)?'Sobre a peça':'Materiais acessíveis'}</h4>${c.mat?`<p>${esc(c.mat)}</p>`:''}${SAGR(id)?'':`<div class="mats">${mats.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`}
   ${SAGR(id)?`<h4>Réplica</h4><div class="seg">Este catálogo não traz passo a passo desta peça: ela é sagrada ou marca a identidade de um povo. Para a cena, convide artistas e consultores desse povo, ou estude a peça pelo desenho e pelas fontes.</div>`:`<h4>Como fazer a réplica · ${esc(T.map(t=>t.n).join(' + '))}</h4><ol>${pas.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`}${RESP(id)&&!SAGR(id)?`<h4>Respeito</h4><div class="seg">${esc(RESP(id))}</div>`:''}
   <p><b>Dificuldade:</b> ${DIF[c.dif||1]}</p>

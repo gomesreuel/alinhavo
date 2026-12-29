@@ -71,6 +71,8 @@ Cada ficha tem:
 - um passo a passo da réplica e os cuidados de segurança;
 - o botão **Vestir no croqui** e a opção de imprimir a ficha.
 
+As fichas também mostram uma **foto ilustrativa** de uma réplica feita com materiais acessíveis, gerada no Canva (pasta `fotos/`). Peças sagradas ou de identidade de um povo não ganham foto.
+
 Algumas peças são sagradas ou marcam a identidade de um povo. Essas fichas não trazem passo a passo da réplica e orientam a trabalhar com artistas e consultores desse povo. Objetos de orixás, de povos originários e de matriz africana trazem uma nota de respeito.
 
 ## O que o app faz
